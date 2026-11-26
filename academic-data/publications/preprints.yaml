@@ -12,6 +12,7 @@ kumar_finding_2026:
   id: 'arXiv:2609.19549'
   preprint: https://arxiv.org/abs/2609.19549
   code: https://github.com/sagarkumar16/bsky_common_ground
+  contribution: Supervised all design, analysis, and writing of this project.
 
 neal_grand_2026:
   authors:
@@ -34,7 +35,7 @@ neal_grand_2026:
   title: Guidelines for Reporting About Network Data (GRAND)
   venue: \href{https://grand-statement.org/}{R\&R at PNAS}
   year: 2026
-  role: Working group member; helped design the guidelines and edit the draft.
+  contribution: Working group member; helped design the guidelines and edit the draft.
 
 tang_emergent_2026:
   title: "Emergent contagion complexity: Disentangling mechanistic complexity from correlated heterogeneity"
@@ -53,7 +54,7 @@ tang_emergent_2026:
   id: 'arXiv:2607.25139'
   preprint: https://arxiv.org/abs/2607.25139
   code: https://github.com/kaiser-dan/heterogeneous-infection-kernels
-  contribution: 
+  contribution: Supervised all design, analysis, and writing of this project.
 
 larock_nestedness_2026:
   title: "The nestedness of higher-order networks"
@@ -69,7 +70,7 @@ larock_nestedness_2026:
   id: 'arXiv:2605.18420'
   preprint: https://arxiv.org/abs/2605.18420
   code: https://github.com/tlarock/hypergraph-nestedness
-  contribution: 
+  contribution: Led the conception, design, analysis, and writing of this project.
 
 gupta_interplay_2026:
   title: "The interplay of network structure and correlated infectious traits in epidemic models"
@@ -82,7 +83,7 @@ gupta_interplay_2026:
   id: 'arXiv:2605.12773'
   preprint: https://arxiv.org/abs/2605.12773
   code: https://github.com/AbhayGupta115/HeterogenousCommunities
-  contribution: 
+  contribution: Conceived the project and led the design, analysis, writing, and editing.
 
 landry_theoretical_2024:
   title: "A theoretical framework for reservoir computing on networks of organic electrochemical transistors"
@@ -97,4 +98,4 @@ landry_theoretical_2024:
   year: 2024
   preprint: http://arxiv.org/abs/2408.09223
   code: https://github.com/Signed-B/reservoir-computing-on-OECTs
-  contribution: 
+  contribution: Led the design, analysis, writing, and editing of this project.
