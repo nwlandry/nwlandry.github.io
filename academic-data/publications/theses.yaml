@@ -1,0 +1,19 @@
+landry_contagion_2022:
+  title: "Contagion on Complex Systems: Structure and Dynamics"
+  thesis: PhD
+  authors:
+    - name: Nicholas W. Landry
+  date: 2022
+  venue: The University of Colorado at Boulder
+  published_url: https://www.proquest.com/docview/2672014395
+  pdf: /assets/docs/Dissertation_NWL.pdf
+
+landry_computationally_2014:
+  title: "Computationally Efficient Representation of Statistically Described Material Microstructure for Tractable Forming Simulations"
+  thesis: Honors
+  authors:
+    - name: Nicholas W. Landry
+  date: 2014
+  venue: The University of New Hampshire
+  published_url: https://scholars.unh.edu/honors/370/
+  pdf: /assets/docs/Honors_Thesis_NWL.pdf

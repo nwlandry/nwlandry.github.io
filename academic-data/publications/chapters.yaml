@@ -1,0 +1,11 @@
+zajdela_higher-order_2026:
+  title: "Higher-order interactions at scientific conferences influence team formation"
+  authors:
+    - name: Emma Zajdela
+    - name: Nicholas W. Landry
+      roles: senior
+  date: 2026
+  pdf: /assets/docs/publications/2026_NIU_higher-order.pdf
+  isbn: 9781932946574
+  preprint: https://arxiv.org/abs/2603.02571
+  code: https://github.com/nwlandry/higher-order-team-formation

@@ -1,0 +1,100 @@
+kumar_finding_2026:
+  title: "Finding Common Ground: Graded Communal Knowledge in Bluesky Starter Packs"
+  authors:
+    - name: Sagar Kumar
+      roles: trainee
+    - name: Lawrence Swaminathan Xavier Prince
+    - name: Julia Mendelsohn
+    - name: Brooke Foucault Welles
+    - name: Nicholas W. Landry
+      roles: senior
+  date: 2026-09-17
+  id: 'arXiv:2609.19549'
+  preprint: https://arxiv.org/abs/2609.19549
+  code: https://github.com/sagarkumar16/bsky_common_ground
+
+neal_grand_2026:
+  authors:
+  - name: Zachary P. Neal
+  - name: Kathleen Carley
+  - name: Noshir Contractor
+  - name: Manlio De Domenico
+  - name: James Hollway
+  - name: Giuseppe (Joe) Labianca
+  - name: Nicholas W. Landry
+  - name: David Lazer
+  - name: Miranda Lubbers
+  - name: Jennifer Watling Neal
+  - name: Francisca Ortiz
+  - name: Tiago Peixoto
+  - name: Bernice Pescosolido
+  - name: Christina Prell
+  - name: Andrea Sofia Teixeira
+  - name: The GRAND Consortium
+  title: Guidelines for Reporting About Network Data (GRAND)
+  venue: \href{https://grand-statement.org/}{R\&R at PNAS}
+  year: 2026
+  role: Working group member; helped design the guidelines and edit the draft.
+
+tang_emergent_2026:
+  title: "Emergent contagion complexity: Disentangling mechanistic complexity from correlated heterogeneity"
+  authors:
+    - name: Katerina Tang
+      roles: trainee
+    - name: Daniel Kaiser
+      roles: trainee
+    - name: Will Thompson
+      roles: trainee
+    - name: Jean-Gabriel Young
+    - name: Laurent Hébert-Dufresne
+    - name: Nicholas W. Landry
+      roles: senior
+  date: 2026-07-27
+  id: 'arXiv:2607.25139'
+  preprint: https://arxiv.org/abs/2607.25139
+  code: https://github.com/kaiser-dan/heterogeneous-infection-kernels
+  contribution: 
+
+larock_nestedness_2026:
+  title: "The nestedness of higher-order networks"
+  authors:
+    - name: Timothy LaRock
+    - name: Yanting Zhang
+    - name: Jean-Gabriel Young
+    - name: Nicole Eikmeier
+    - name: Renaud Lambiotte
+    - name: Nicholas W. Landry
+      roles: senior
+  date: 2026-05-14
+  id: 'arXiv:2605.18420'
+  preprint: https://arxiv.org/abs/2605.18420
+  code: https://github.com/tlarock/hypergraph-nestedness
+  contribution: 
+
+gupta_interplay_2026:
+  title: "The interplay of network structure and correlated infectious traits in epidemic models"
+  authors:
+    - name: Abhay Gupta
+      roles: trainee
+    - name: Nicholas W. Landry
+      roles: senior
+  date: 2026-05-12
+  id: 'arXiv:2605.12773'
+  preprint: https://arxiv.org/abs/2605.12773
+  code: https://github.com/AbhayGupta115/HeterogenousCommunities
+  contribution: 
+
+landry_theoretical_2024:
+  title: "A theoretical framework for reservoir computing on networks of organic electrochemical transistors"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Beckett R. Hyde
+      roles: trainee
+    - name: Jake C. Perez
+    - name: Sean E. Shaheen
+    - name: Juan G. Restrepo
+  year: 2024
+  preprint: http://arxiv.org/abs/2408.09223
+  code: https://github.com/Signed-B/reservoir-computing-on-OECTs
+  contribution: 

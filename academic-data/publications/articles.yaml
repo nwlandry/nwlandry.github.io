@@ -1,0 +1,280 @@
+gupta_notd_2026:
+  title: "NotD: The network of the day"
+  authors:
+    - name: Abhay Gupta
+      roles: trainee
+    - name: Jessica Taggart
+    - name: Nicholas W. Landry
+      roles: [senior, corresponding]
+  date: 2026-09-09
+  venue: Connections
+  doi: 10.2478/connections-2026-0005
+  published_url: https://doi.org/10.2478/connections-2026-0005
+  pdf: /assets/docs/publications/2026_Connections_NotD.pdf
+  code: https://github.com/landry-lab/notd
+  contribution: Conceived the project and led design, writing, and editing.
+
+smith_blue_2026:
+  title: "A Blue Start: A large-scale pairwise and higher-order social network dataset"
+  authors:
+    - name: Alyssa Smith
+      roles: trainee
+    - name: Ilya Amburg
+    - name: Sagar Kumar
+      roles: trainee
+    - name: Brooke Foucault Welles
+    - name: Nicholas W. Landry
+      roles: [senior, corresponding]
+  date: 2026-03-03
+  venue: Scientific Data
+  doi: 10.1038/s41597-026-06920-1
+  published_url: https://doi.org/10.1038/s41597-026-06920-1
+  pdf: /assets/docs/publications/2026_ScientificData_blue.pdf
+  preprint: https://arxiv.org/abs/2505.11608
+  code: https://github.com/nwlandry/a-blue-start
+  contribution: Conceived the project and led data collection, analysis, and writing.
+
+coll_hif_2025:
+  title: "HIF: The hypergraph interchange format for higher-order networks"
+  authors:
+    - name: Martín Coll
+    - name: Cliff A. Joslyn
+    - name: Nicholas W. Landry
+      roles: corresponding
+    - name: Quintino Francesco Lotito
+    - name: Audun Myers
+    - name: Joshua Pickard
+    - name: Brenda Praggastis
+    - name: Przemysław Szufel
+  date: 2025-12-11
+  venue: Network Science
+  doi: 10.1017/nws.2025.10018
+  published_url: https://doi.org/10.1017/nws.2025.10018
+  pdf: /assets/docs/publications/2025_NetworkScience_HIF.pdf
+  preprint: https://arxiv.org/abs/2507.11520
+  code: https://github.com/pszufe/HIF-standard
+  contribution: Led project administration and supervision, and contributed to conceptualization, software development, and writing the manuscript.
+
+hebert-dufresne_stochastic_2025:
+  title: "Stochastic diffusion with approximate master equations with mean-field limits"
+  authors:
+    - name: Laurent Hébert-Dufresne
+    - name: Matthew M. Kling
+    - name: Samuel F. Rosenblatt
+    - name: Stephanie N. Miller
+    - name: P. Alexander Burnham
+    - name: Nicholas W. Landry
+    - name: Nicholas J. Gotelli
+    - name: Brian J. McGill
+  date: 2025-09-10
+  venue: Royal Society Open Science
+  doi: 10.1098/rsos.250726
+  published_url: https://doi.org/10.1098/rsos.250726
+  pdf: /assets/docs/publications/2025_RSOS_stochastic.pdf
+  preprint: http://arxiv.org/abs/2408.07755
+  code: https://github.com/nwlandry/mean-FLAME
+  contribution: Brought computer code to publication quality, wrote detailed installation/usage documentation, and edited the manuscript.
+
+landry_correction_2025:
+  title: "Correction to: The simpliciality of higher-order networks"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Jean-Gabriel Young
+    - name: Nicole Eikmeier
+  date: 2025-07-22
+  venue: EPJ Data Science
+  doi: 0.1140/epjds/s13688-025-00557-7
+  published_url: https://doi.org/10.1140/epjds/s13688-025-00557-7
+  pdf: /assets/docs/publications/2025_EPJDataSci_correction.pdf
+  contribution: Led all re-analysis and writing.
+
+hebert-dufresne_governance_2025:
+  title: "Governance as a complex, networked, democratic, satisfiability problem"
+  authors:
+    - name: Laurent Hébert-Dufresne
+    - name: Nicholas W. Landry
+    - name: Juniper Lovato
+    - name: Jonathan St-Onge
+    - name: Jean-Gabriel Young
+    - name: Marie-Ève Couture-Ménard
+    - name: Stéphane Bernatchez
+    - name: Catherine Choquette
+    - name: Alan A. Cohen
+  date: 2025-05-01
+  venue: npj Complexity
+  doi: 10.1038/s44260-025-00041-3
+  published_url: https://doi.org/10.1038/s44260-025-00041-3
+  preprint: https://arxiv.org/abs/2412.03421
+  code: https://github.com/nwlandry/governance
+  contribution: Assisted with model formulation and manuscript writing, and led code development.
+
+landry_reconstructing_2024:
+  title: "Reconstructing networks from simple and complex contagions"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Will Thompson
+    - name: Laurent Hébert-Dufresne
+    - name: Jean-Gabriel Young
+  date: 2024-10-07
+  venue: Physical Review E
+  doi: 10.1103/PhysRevE.110.L042301
+  published_url: https://doi.org/10.1103/PhysRevE.110.L042301
+  pdf: /assets/docs/publications/2024_PhysRevE_reconstructing.pdf
+  preprint: https://doi.org/10.48550/arXiv.2405.00129
+  code: https://github.com/nwlandry/complex-network-reconstruction
+  contribution: Led all analysis, writing, visualization, and conception.
+
+landry_simpliciality_2024:
+  title: "The simpliciality of higher-order networks"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Jean-Gabriel Young
+    - name: Nicole Eikmeier
+  date: 2024-03-07
+  venue: EPJ Data Science
+  doi: 10.1140/epjds/s13688-024-00458-1
+  published_url: https://doi.org/10.1140/epjds/s13688-024-00458-1
+  pdf: /assets/docs/publications/2024_EPJDataSci_simpliciality.pdf
+  preprint: https://doi.org/10.48550/arXiv.2308.13918
+  code: https://github.com/nwlandry/the-simpliciality-of-higher-order-networks
+  contribution: Conceived the project and led the design, analysis, writing, and editing.
+
+
+landry_filtering_2024:
+  title: "Filtering higher-order datasets"
+  authors:
+    - name: Nicholas W. Landry
+      role: lead
+    - name: Ilya Amburg
+    - name: Mirah Shi
+    - name: Sinan G. Aksoy
+  date: 2024-02-13
+  venue: 'Journal of Physics: Complexity'
+  doi: 10.1088/2632-072X/ad253a
+  published_url: https://doi.org/10.1088/2632-072X/ad253a
+  pdf: /assets/docs/publications/2024_JPhysComp_filtering.pdf
+  preprint: https://doi.org/10.48550/arXiv.2305.06910
+  code: https://github.com/nwlandry/filtering-higher-order-datasets
+  contribution: Conceived the project and led the design, analysis, writing, and editing.
+
+landry_opinion_2023:
+  title: "Opinion disparity in hypergraphs with community structure"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Juan G. Restrepo
+  date: 2023
+  venue: Physical Review E
+  doi: 10.1103/PhysRevE.108.034311
+  published_url: https://doi.org/10.1103/PhysRevE.108.034311
+  pdf: /assets/docs/publications/2023_PhysRevE_opinion.pdf
+  preprint: https://doi.org/10.48550/arXiv.2302.13967
+  code: https://github.com/nwlandry/opinion-disparity-in-hypergraphs
+  contribution: Helped design the project and led the analysis, writing, and editing.
+
+
+landry_xgi_2023:
+  title: "XGI: A Python package for higher-order interaction networks"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Maxime Lucas
+    - name: Iacopo Iacopini
+    - name: Giovanni Petri
+    - name: Alice C. Schwarze
+    - name: Alice Patania
+    - name: Leo Torres
+  date: 2023-05-17
+  venue: Journal of Open Source Software
+  doi: 10.21105/joss.05162
+  published_url: https://doi.org/10.21105/joss.05162
+  pdf: /assets/docs/publications/2023_JOSS_XGI.pdf
+  code: https://github.com/xgi-org/xgi
+  contribution: Created the XGI software package, led its development, and wrote the draft.
+
+landry_limitations_2023:
+  title: "On limitations of uniplex networks for modeling multiplex contagion"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: jimi adams
+  date: 2023-01-20
+  venue: PLoS ONE
+  doi: 10.1371/journal.pone.0279345
+  published_url: https://doi.org/10.1371/journal.pone.0279345
+  pdf: /assets/docs/publications/2023_PLoSONE_limitations.pdf
+  preprint: https://doi.org/10.48550/arXiv.2204.12348
+  code: https://github.com/nwlandry/multiplex-contagion
+  contribution: Helped design the project and led the analysis, writing, and editing.
+
+landry_hypergraph_2022:
+  title: "Hypergraph assortativity: a dynamical systems perspective"
+  authors:
+    - name: Nicholas W. Landry
+      role: lead
+    - name: Juan G. Restrepo
+  date: 2022-05-06
+  venue: Chaos
+  doi: 10.1063/5.0086905
+  published_url: https://doi.org/10.1063/5.0086905
+  pdf: /assets/docs/publications/2022_Chaos_hypergraph.pdf
+  preprint: https://doi.org/10.48550/arXiv.2109.01099
+  code: https://github.com/nwlandry/hypergraph-assortativity
+  contribution: Helped design the project and led the analysis, writing, and editing.
+
+landry_effect_2021:
+  title: "Effect of time-dependent infectiousness on epidemic dynamics"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+  date: 2021-12-02
+  venue: Physical Review E
+  doi: 10.1103/PhysRevE.104.064302
+  published_url: https://doi.org/10.1103/PhysRevE.104.064302
+  pdf: /assets/docs/publications/2021_PhysRevE_effect.pdf
+  preprint: https://doi.org/10.48550/arXiv.2106.10384
+  code: https://github.com/nwlandry/time-dependent-infectiousness
+  contribution: Led all aspects of the project.
+
+landry_effect_2020:
+  title: "The effect of heterogeneity on hypergraph contagion models"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Juan G. Restrepo
+  date: 2020-10-20
+  venue: Chaos
+  doi: 10.1063/5.0020034
+  published_url: https://doi.org/10.1063/5.0020034
+  pdf: /assets/docs/publications/2020_Chaos_effect.pdf
+  preprint: https://doi.org/10.48550/arXiv.2006.15453
+  code: https://github.com/nwlandry/SimplexSIS
+  contribution: Led the analysis, writing, and editing.
+
+landry_delineation_2015:
+  title: "Delineation of First-Order Elastic Property Closures for Hexagonal Metals Using Fast Fourier Transforms"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Marko Knezevic
+  date: 2015-09-17
+  venue: Materials
+  doi: 10.3390/ma8095303
+  published_url: https://doi.org/10.3390/ma8095303
+  pdf: /assets/docs/publications/2015_Materials_delineation.pdf
+  contribution: Led all analysis and generation of figures and contributed to editing the draft.
+
+knezevic_procedures_2015:
+  title: "Procedures for reducing large datasets of crystal orientations using generalized spherical harmonics"
+  authors:
+    - name: Marko Knezevic
+    - name: Nicholas W. Landry
+  date: 2015-05-22
+  venue: Mechanics of Materials
+  doi: 10.1016/j.mechmat.2015.04.014
+  published_url: https://doi.org/10.1016/j.mechmat.2015.04.014
+  pdf: /assets/docs/publications/2015_MechOfMat_procedures.pdf
+  roles: Led all analysis and generation of figures and contributed to editing the draft.

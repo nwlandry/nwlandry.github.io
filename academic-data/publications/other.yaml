@@ -1,0 +1,12 @@
+landry_group_2025:
+  title: "Group Science: The Open Source Study of Higher-order Networks With XGI"
+  authors:
+    - name: Nicholas W. Landry
+      roles: lead
+    - name: Laurent Hébert-Dufresne
+  date: 2025
+  venue: SIAM News
+  published_url: https://www.siam.org/publications/siam-news/articles/group-science-the-open-source-study-of-higher-order-networks-with-xgi/
+  pdf: /assets/docs/publications/2025_SIAMNews_group.pdf
+  code: https://github.com/nwlandry/group-science-siam-news
+  contribution: Led all design, analysis, and writing.
