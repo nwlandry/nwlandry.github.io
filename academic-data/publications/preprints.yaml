@@ -95,7 +95,7 @@ landry_theoretical_2024:
     - name: Jake C. Perez
     - name: Sean E. Shaheen
     - name: Juan G. Restrepo
-  year: 2024
+  year: 2024-08-17
   preprint: http://arxiv.org/abs/2408.09223
   code: https://github.com/Signed-B/reservoir-computing-on-OECTs
   contribution: Led the design, analysis, writing, and editing of this project.
