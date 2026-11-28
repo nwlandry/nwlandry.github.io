@@ -1,0 +1,56 @@
+uva_sparc_2026:
+  role: PI
+  funder: UVA A\&S SPARC Grant
+  url: https://research.as.virginia.edu/seed-funding
+  title: Understanding information diffusion on social media through the lens of ideological groups
+  amount: $49,322
+  start_date: 2026-07-01
+  end_date: 2027-06-30
+
+orau_powe_2026:
+  role: PI
+  funder: Ralph E. Powe Junior Faculty Enhancement Award
+  url: https://www.orau.org/partnerships/grant-programs/powe/index.html
+  title: Investigating how groups shape the diffusion of content on social media platforms
+  amount: $11,772
+  start_date: 2026-07-01
+  end_date: 2027-06-30
+
+uva_dac_2025:
+  role: PI
+  funder: UVA DAC Small Data Analytics Resource Award
+  url: https://rc.virginia.edu/services/data-analytics-center/data-analytics-resource-awards
+  title: Analyzing large-scale social networks through the Bluesky social media platform
+  start_date: 2025-05-19
+  end_date: 2025-11-24
+
+nsf_conference_2023:
+  role: Co-writer
+  funder: NSF Award 2309867
+  url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2309867
+  title: 'Conference: Contagion on Complex Social Systems 2023'
+  pi_note: 'PI: Jean-Gabriel Young, University of Vermont'
+  amount: $47,838
+  start_date: 2023-06-15
+  end_date: 2024-05-31
+
+nsf_conference_2022:
+  role: Co-writer
+  funder: NSF Award 2224051
+  url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2224051
+  title: 'Conference: Computational Approaches for Contagion on Complex Social Systems'
+  pi_note: 'PI: Juan G. Restrepo, University of Colorado Boulder'
+  amount: $34,770
+  start_date: 2022-06-15
+  end_date: 2023-05-31
+
+nsf_hnds_2021:
+  role: Co-writer
+  funder: NSF Award 2121905
+  url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2121905
+  title: 'HNDS-I: Developing a software library for the analysis and visualization of spreading processes
+    on social hypergraphs'
+  pi_note: 'PI: Juan G. Restrepo, University of Colorado Boulder'
+  amount: $80,193
+  start_date: 2021-09-01
+  end_date: 2022-08-31
