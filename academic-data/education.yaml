@@ -1,0 +1,27 @@
+phd:
+  start_date: 2017-08-28
+  end_date: 2022-05-05
+  defense_date: 2022-03-17
+  degree: PhD in Applied Mathematics
+  institution: University of Colorado Boulder
+  location: Boulder, CO
+  details:
+  - advisor: Juan G. Restrepo
+  - dissertation: 'Contagion on Complex Systems: Structure and Dynamics'
+
+ms:
+  start_date: 2017-08-28
+  end_date: 2020-12-11
+  degree: MS in Applied Mathematics
+  institution: University of Colorado Boulder
+  location: Boulder, CO
+  details: []
+
+bs:
+  start_date: 2010-08-30
+  end_date: 2014-05-17
+  degree: BS in Mechanical Engineering
+  institution: University of New Hampshire
+  location: Durham, NH
+  details:
+  - University Honors, Summa Cum Laude
