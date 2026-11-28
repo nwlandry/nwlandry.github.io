@@ -1,0 +1,133 @@
+postdocs:
+- name: Daniel Kaiser
+  institution: University of Virginia
+  start_date: 2025-06-01
+
+phds:
+- name: Katerina Tang
+  institution: Cornell University
+  start_date: 2025-09-10
+  notes:
+  - primary_advisor: Vivek Srikrishnan
+
+- name: Sagar Kumar
+  institution: Northeastern University
+  start_date: 2025-12-01
+  end_date: 2026-08-05
+  notes:
+  - primary_advisor: Brooke Foucault Welles
+  - first_placement: Postdoctoral Researcher at University of Düsseldorf
+
+- name: Alyssa Smith
+  institution: Northeastern University
+  start_date: 2025-01-27
+  end_date: 2026-03-16
+  notes:
+  - primary_advisor: Brooke Foucault Welles
+  - first_placement: Assistant Professor at the College of the Holy Cross
+
+- name: Abhay Gupta
+  institution: University of Virginia
+  start_date: 2025-08-18
+
+- name: Andy Grieve
+  institution: University of Virginia
+  start_date: 2025-05-02
+  notes:
+  - primary_advisor: Katja Kasimatis
+
+- name: Charlotte Greene
+  institution: University of Virginia
+  start_date: 2025-04-03
+  notes:
+  - primary_advisor: Butch Brodie
+
+Master's Students:
+- name: Will Thompson
+  institution: University of Vermont
+  start_date: 2023
+  notes:
+  - primary_advisor: Jean-Gabriel Young
+
+- name: Erik Weis
+  institution: University of Vermont
+  start_date: 2022
+  end_date: 2023
+
+undergrads:
+- name: Daniel Gao
+  institution: University of Virginia
+  start_date: 2026-08-25
+
+- name: Clairice Lou
+  institution: University of Virginia
+  start_date: 2026-08-25
+
+- name: Daphne Dong
+  institution: University of Virginia
+  start_date: 2026-06-15
+
+- name: Tyler Long
+  institution: University of Virginia
+  start_date: 2025-12-01
+
+- name: Gelila Solomon
+  institution: University of Virginia
+  start_date: 2025-10-27
+  end_date: 2026-04-28
+
+- name: Rudra Dave
+  institution: University of Virginia
+  start_date: 2025-10-03
+
+- name: Ahmed Ahmed
+  institution: University of Virginia
+  start_date: 2025-06-04
+  end_date: 2025-07-29
+  notes:
+  - Co-mentored with Baltazar Espinoza
+
+- name: Yifei Luo
+  institution: Middlebury College
+  start_date: 2024
+  end_date: 2025
+  notes:
+  - Co-mentored with Phil Chodrow
+
+- name: Adeline Southard
+  institution: University of Vermont
+  start_date: 2024-05-10
+  end_date: 2024-08-11
+  notes:
+  - Co-mentored with Jean-Gabriel Young
+
+- name: Beckett Hyde
+  institution: University of Colorado Boulder
+  start_date: 2022-2024
+  notes:
+  - Co-mentored with Juan G. Restrepo
+
+- name: Emerson McMullen
+  institution: Harvey Mudd College
+  start_date: 2022-01
+  end_date: 2022-05
+  notes:
+  - Co-mentored with Juan G. Restrepo and Heather Zinn Brooks
+
+- name: Arjun Asija
+  institution: Harvey Mudd College
+  start_date: 2022-01
+  end_date: 2022-05
+  notes:
+  - Co-mentored with Juan G. Restrepo and Heather Zinn Brooks
+
+Rotation students:
+- name: Michael Leonard
+  institution: University of Virginia
+  start_date: 2026-01-12
+  end_date: 2026-04-28
+
+- name: Kuankuan Hu
+  institution: University of Virginia
+  start_date: 2025-08-25
+  end_date: 2025-12-09

@@ -1,0 +1,35 @@
+- program: Writing across the Curriculum
+  institution: University of Virginia
+  location: Charlottesville, VA
+  activities:
+  - title: Faculty Seminar on the Teaching of Writing
+    start_date: 2026-05-26
+    end_date: 2026-05-29
+
+- program: Center for Teaching Excellence
+  institution: University of Virginia
+  location: Charlottesville, VA
+  activities:
+  - title: Teaching Triangles
+    start_date: 2026-02-02
+    end_date: 2026-04-08
+  - title: Ignite Fellowship
+    start_date: 2025-09-12
+    end_date: 2025-11-21
+  - title: Course Design Institute
+    start_date: 2025-05-19
+    end_date: 2025-05-23
+
+- program: Graduate Teacher Program
+  institution: University of Colorado Boulder
+  location: Boulder, CO
+  activities:
+  - title: Certificate in College Teaching
+    start_date: 
+    end_date: 2018-11
+    requirements:
+    - Attended 20 hours of teaching-related workshops
+    - Observed by a faculty member to vouch for teaching
+    - Participated in 2 consultations using classroom video footage
+    - Attended 20 hours of discipline-specific teaching workshops
+    - Wrote a teaching portfolio outlining teaching experience, skills, and philosophy

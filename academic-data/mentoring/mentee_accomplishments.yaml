@@ -1,0 +1,103 @@
+awards:
+  - mentee: Alyssa Hasegawa Smith
+    title: CTRL-Z Award
+    date: 2026-08-04
+    nominated_by: Nicholas W. Landry
+
+  - mentee: Alyssa Hasegawa Smith
+    title: Laurel and Scroll 100
+    institution: Northeastern University
+    date: 2026-04-10
+
+  - mentee: Charlotte Greene
+    title: EXPAND NRT Fellowship
+    start_date: 2025-08-26
+    end_date: 2026-04-28
+
+  - mentee: Andy Grieve
+    title: EXPAND NRT Fellowship
+    start_date: 2025-08-26
+    end_date: 2026-04-28
+
+  - mentee: Katerina Tang
+    title: Best Oral Presentation
+    event: NetSci
+    date: 2026-06-05
+
+presentations:
+- mentee: Daniel Kaiser
+  title: "Complex contagions on Bluesky: Evidence that peer pressure is a rare contagion mechanism"
+  event: SIAM Mathematics of Data Science
+  format: oral
+  location: Salt Lake City, UT
+  date: 2026-11
+
+- mentee: Daniel Kaiser
+  title: "Emergent contagion complexity: Correlated heterogeneity in simple contagions mimics complex contagion"
+  event: SIAM Annual Meeting
+  format: oral
+  location: Cleveland, OH
+  date: 2026-07
+
+- mentee: Andy Grieve
+  title: Modeling the Resolution of Sexual Conflict Using a Network Approach
+  event: Evolution
+  format: oral
+  location: Cleveland, OH
+  date: 2026-06
+
+- mentee: Abhay Gupta
+  title: The interplay of network structure and correlated infectious traits in epidemic models
+  event: NetSci26
+  format: oral
+  location: Boston, MA
+  date: 2026-06
+
+- mentee: Kuankuan Hu
+  title: Mapping Network Properties of C. elegans Transcription Factors to the Regulation of Gene Differential Expressions
+  event: Evolution 2026
+  format: poster
+  location: Cleveland, OH
+  date: 2026-06
+
+- mentee: Daniel Kaiser
+  title: Data-driven contagion models of information diffusion on Bluesky
+  event: NetSci
+  format: poster
+  location: Boston, MA
+  date: 2026-06
+
+- mentee: Katerina Tang
+  title: "The Emergent Complexity of Contagion: Correlated Heterogeneity in Simple Contagions Mimics Complex Contagions"
+  event: NetSci
+  format: oral
+  location: Boston, MA
+  date: 2026-06
+
+- mentee: Alyssa Hasegawa Smith
+  title: What Shapes Network Structure on Social Media Platforms?
+  event: St. John’s College Networks Seminar
+  format: oral
+  location: Online
+  date: 2026-01
+
+- mentee: Alyssa Hasegawa Smith
+  title: Analyzing Online Structures of Attention
+  event: Women in Network Science (WiNS) Seminar Series
+  location: Online
+  format: oral
+  date: 2025-12
+
+- mentee: Alyssa Hasegawa Smith
+  title: Analyzing Online Structures of Attention
+  event: College of the Holy Cross
+  format: talk
+  location: Worcester, MA
+  date: 2025-11
+
+- mentee: Andy Grieve
+  title: "How Genes Escape Conflict: Network Modeling of Sexual Conflict Resolution"
+  event: Southeastern Population Ecology & Evolutionary Genetics Meeting (SEPEEG)
+  format: poster
+  location: Tremont, TN
+  date: 2025-10

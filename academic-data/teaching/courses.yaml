@@ -1,0 +1,47 @@
+- start_date: 2025
+  end_date: Present
+  role: Instructor
+  institution: University of Virginia
+  location: Charlottesville, VA
+  courses:
+    - title: Advanced Ecology & Evolution 2
+      code: BIOL 8082/8084
+      terms: [Spring 2026]
+    - title: Networks in Biology
+      code: BIOL 4200
+      terms: [Fall 2026]
+    - title: "Networks in Biology: From Pandemics to Ecosystems"
+      code: BIOL 4559
+      terms: [Fall 2025]
+
+- start_date: 2020
+  end_date: 2020
+  role: Instructor
+  institution: University of Colorado Boulder
+  location: Boulder, CO
+  courses:
+    - title: Calculus 1 for Engineers
+      code: APPM 1350
+      terms: [Summer 2020]
+
+- start_date: 2017
+  end_date: 2021
+  role: Teaching Assistant
+  institution: University of Colorado Boulder
+  location: Boulder, CO
+  courses:
+    - title: Calculus 1 for Engineers
+      code: APPM 1350
+      terms: [Fall 2017]
+    - title: Calculus 2 for Engineers
+      code: APPM 1360
+      terms: [Spring 2018, Summer 2019, Fall 2019]
+    - title: Calculus 3 for Engineers
+      code: APPM 2350
+      terms: [Fall 2018]
+    - title: Differential Equations and Linear Algebra
+      code: APPM 2360
+      terms: [Spring 2019, Fall 2020, Spring 2021]
+    - title: Matrix Methods
+      code: APPM 3310
+      terms: [Spring 2020]
