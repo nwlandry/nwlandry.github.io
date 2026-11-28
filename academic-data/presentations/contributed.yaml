@@ -2,58 +2,74 @@
   date: 2025-06-05
   venue: NetSci
   location: Maastricht, the Netherlands
+
 - title: Governance as a complex, networked, democratic, satisfiability problem
   date: 2025-03-17
   venue: APS Global Physics Summit
   location: Anaheim, CA
+
 - title: Nonparametric approach to network reconstruction from time-series data
   date: 2024-06-20
   venue: NetSci
   location: Quebec City, Quebec, Canada
+
 - title: Learnability of complex structure from contagion of various complexities
   date: 2024-03-06
   venue: APS March Meeting
   location: Minneapolis, MN
+
 - title: 'XGI: A Python package for higher-order interaction networks'
   date: 2023-07-12
   venue: NetSci
   location: Vienna, Austria
+
 - title: Hypergraph community structure and the emergence of polarization
   date: 2022-10-21
   venue: Conference on Complex Systems
   location: Palma, Spain
+
 - title: Hypergraph community structure and the emergence of polarization
   date: 2022-09-13
   venue: SIAM Network Science Workshop
+
 - title: Hypergraph community structure and the emergence of polarization
   date: 2022-07-25
   venue: NetSci
+
 - title: Hypergraph community structure and the emergence of polarization
   date: March 2022
   venue: Northeast Regional Conference on Complex Systems (Best Oral Presentation)
+
 - title: 'Hypergraph dynamics: assortativity and the expansion eigenvalue'
   date: November 2021
   venue: International Conference on Complex Networks and their Applications
+
 - title: On limitations of uniplex networks for modeling multiplex diffusion
   date: July 2021
   venue: Networks
+
 - title: Hypergraph community structure and the emergence of polarization
   date: June 2021
   venue: 'TopoNets: Networks 2021 satellite conference'
+
 - title: The effect of time-dependent infectiousness on epidemic dynamics
   date: March 2021
   venue: Front Range Applied Mathematics Student Conference
+
 - title: The effect of heterogeneity on hypergraph contagion models
   date: September 2020
   venue: 'TopoNets: NetSci satellite conference'
+
 - title: Improvisatory Elements of Teaching
   date: February 2019
   venue: Workshop for the Graduate Teacher Program
   location: Boulder, CO
+
 - title: So You Think You're Bad at Math
   date: January 2019
   venue: Ignite Talk for the Graduate Teacher Program's Spring Conference
   location: Boulder, CO
+
 - title: 'Music Data Mining: Finding Structure in Song'
   date: Fall 2018
   venue: Statistics, Optimization, and Machine Learning Seminar, Applied Math
