@@ -8,3 +8,8 @@ __pycache__
 *.md
 site_libs
 .vscode
+
+*.aux
+*.log
+*.pdf
+*.synctex.gz
