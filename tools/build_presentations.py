@@ -148,7 +148,7 @@ def format_presentation_item(entry: dict[str, Any], category: str) -> str:
 
     if category == "software_demos.yaml":
         software = escape_latex(entry.get("software", ""))
-        heading_part = f"\\textbf{{{software}}} demonstration" if software else "Software demonstration"
+        heading_part = f"{software} demonstration"
     else:
         title = escape_latex(entry.get("title", ""))
         heading_part = rf"``{title}''" if title else ""
