@@ -1,0 +1,61 @@
+conferences_organized:
+- event: A Higher Order Hackathon
+  role: Co-chair
+  activities:
+  - location: Boston, MA
+    date: 2026-05-31
+    notes: co-located with NetSci
+
+- event: Contagion on Complex Social Systems Workshop (CCSS)
+  role: Co-chair
+  activities:
+  - location: Burlington, VT
+    start_date: 2023-08-14
+    end_date: 2023-08-16
+  - location: Boulder, CO
+    start_date: 2022-08-10
+    end_date: 2022-08-12
+
+- event: Software and Data for Supporting Network Science satellite workshop
+  role: Co-chair
+  activities:
+  - location: Maastricht, Netherlands
+    date: 2025-06-02
+    notes: co-located with NetSci
+
+- event: TopoNets satellite workshop
+  role: Co-organizer
+  activities:
+  - location: Maastricht, Netherlands
+    date: 2025-06-02
+    notes: co-located with NetSci
+  - location: Quebec City, Canada
+    date: 2024-06-17
+    notes: co-located with NetSci
+  - location: Vienna, Austria
+    date: 2023-07-10
+    notes: co-located with NetSci
+  - location: Palma, Spain
+    date: 2022-10-20
+    notes: co-located with CCS
+
+- event: Talkboctopus seminar series
+  role: Co-organizer
+  location: Burlington, VT
+  start_date: 
+- dates: ''
+  role: Co-organizer
+  event: Models and Methods for Sparse (Hyper) Network Science
+  location: ''
+  activities:
+  - Boston, MA, January 6, 2023 (co-located with JMM)
+- dates: Spring 2021, 2022
+  role: Joint coordinator of the Dynamical Systems seminar
+  event: CU Boulder Applied Math Department
+  location: Boulder, CO
+  activities: []
+
+program_committees:
+- 'The International Conference on Computational Social Science (IC2S2): 2026-'
+- 'The International School and Conference on Network Science (NetSci): 2024-'
+- 'Workshop on Modelling and Mining Networks (WAW): 2024-'
