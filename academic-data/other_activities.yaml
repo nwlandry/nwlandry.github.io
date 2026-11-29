@@ -1,0 +1,71 @@
+workshops_attended:
+- title: Workshop on Spreading on Social Networks at DIMACS at Rutgers
+  date: October 2024
+  role: Participant
+  location: New Brunswick, NJ
+
+- title: WINQ Program on Complex and Quantum Systems
+  date: April 2024
+  role: Participant
+  location: Stockholm, Sweden
+
+- title: Complex Networks Winter Workshop
+  date: December 2023
+  role: Participant
+  location: Quebec City, Quebec, Canada
+
+- title: 'MRC: Complex Social Systems'
+  date: June 2023
+  role: Participant
+  location: Buffalo, NY
+
+- title: Modeling Pandemic Intervention Acceptance for Disease Mitigation
+  date: April 2023
+  role: Participant
+  location: Online
+
+- title: JSMF-SFI Postdocs in Complexity Conference X
+  date: March 2023
+  role: Participant
+  location: Santa Fe, NM
+
+- title: 'MRC: Models and Methods for Sparse (Hyper) Network Science'
+  date: June 2022
+  role: Participant
+  location: Buffalo, NY
+
+- title: Complex Networks Winter Workshop (CNWW)
+  date: January 2021
+  role: Participant
+  location: Online
+
+- title: Statistics and Modeling with Novel Data Streams at the SISMID summer school
+  date: June 2020
+  role: Participant
+  location: Online
+
+- title: Understanding and Exploring Network Epidemiology in the Time of Coronavirus
+  date: April 2020
+  role: Participant
+  location: Online
+
+media:
+- title: Reconstructing networks from simple and complex contagions
+  url: https://www.youtube.com/watch?v=2NLksRqe2Kw
+  date: 2024-10-28
+  outlet: Quantum Photonics Club podcast
+
+- title: Are Ideas Contagious?
+  url: https://as.virginia.edu/are-ideas-contagious
+  date: 2024-10-09
+  outlet: University of Virginia College of Arts \& Sciences Press Release
+
+- title: Interactions Within Larger Social Groups Can Cause Tipping Points in Contagion Flow
+  url: https://publishing.aip.org/publications/latest-content/interactions-within-larger-social-groups-can-cause-tipping-points-in-contagion-flow/
+  date: 2020-10-20
+  outlet: AIP Press Release
+
+- title: Contagion on Complex Networks
+  url: https://www.colorado.edu/amath/probably-novel
+  date: 2020-02-03
+  outlet: Radio, Season 3 Episode 13, Probably Novel at University of Colorado Boulder
