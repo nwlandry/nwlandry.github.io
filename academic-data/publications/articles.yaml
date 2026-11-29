@@ -84,7 +84,7 @@ landry_correction_2025:
     - name: Nicole Eikmeier
   date: 2025-07-22
   venue: EPJ Data Science
-  doi: 0.1140/epjds/s13688-025-00557-7
+  doi: 10.1140/epjds/s13688-025-00557-7
   published_url: https://doi.org/10.1140/epjds/s13688-025-00557-7
   pdf: /assets/docs/publications/2025_EPJDataSci_correction.pdf
   contribution: Led all re-analysis and writing.
@@ -147,7 +147,7 @@ landry_filtering_2024:
   title: "Filtering higher-order datasets"
   authors:
     - name: Nicholas W. Landry
-      role: lead
+      roles: lead
     - name: Ilya Amburg
     - name: Mirah Shi
     - name: Sinan G. Aksoy
@@ -214,7 +214,7 @@ landry_hypergraph_2022:
   title: "Hypergraph assortativity: a dynamical systems perspective"
   authors:
     - name: Nicholas W. Landry
-      role: lead
+      roles: lead
     - name: Juan G. Restrepo
   date: 2022-05-06
   venue: Chaos
@@ -277,4 +277,4 @@ knezevic_procedures_2015:
   doi: 10.1016/j.mechmat.2015.04.014
   published_url: https://doi.org/10.1016/j.mechmat.2015.04.014
   pdf: /assets/docs/publications/2015_MechOfMat_procedures.pdf
-  roles: Led all analysis and generation of figures and contributed to editing the draft.
+  contribution: Led all analysis and generation of figures and contributed to editing the draft.
