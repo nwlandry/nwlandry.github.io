@@ -1,3 +1,43 @@
+kaiser__2026:
+  title: "How Does Network Structure Shape the Resolution of Sexual Conflict?"
+  authors:
+  - name: Daniel P. Kaiser
+    roles: trainee
+  - name: Katerina B. Tang
+    roles: trainee
+  - name: Nicholas W. Landry
+    roles: senior
+  id: In Preparation
+  date: 2026
+  contribution: Conceived of this project and supervised the data collection, analysis, and writing of this project.
+
+grieve_sampling_2026:
+  title: "How Does Network Structure Shape the Resolution of Sexual Conflict?"
+  authors:
+  - name: Andrew Grieve
+    roles: trainee
+  - name: Nicholas W. Landry
+    roles: senior
+    notes: equal
+  - name: Katja R. Kasimatis
+    roles: senior
+    notes: equal
+  id: In Preparation
+  date: 2026
+  contribution: Conceived of and led the design and analysis of the computational component of the project.
+
+landry_sampling_2026:
+  title: "Sampling from the hypergraph configuration model"
+  authors:
+  - name: Nicholas W. Landry
+    roles: lead
+  - name: Yifei Luo
+    roles: trainee
+  - name: Philip S. Chodrow
+  id: In Preparation
+  date: 2026
+  contribution: Conceived of the project and led the conception, design, analysis, and writing.
+
 kumar_finding_2026:
   title: "Finding Common Ground: Graded Communal Knowledge in Bluesky Starter Packs"
   authors:
@@ -97,6 +137,7 @@ landry_theoretical_2024:
     - name: Sean E. Shaheen
     - name: Juan G. Restrepo
   date: 2024-08-17
+  id: 'arXiv:2408.09223'
   preprint: http://arxiv.org/abs/2408.09223
   code: https://github.com/Signed-B/reservoir-computing-on-OECTs
   contribution: Led the design, analysis, writing, and editing of this project.
