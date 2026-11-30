@@ -69,7 +69,25 @@ def extract_year(date_str: str) -> str:
     return match.group(1) if match else date_str
 
 
-def load_category_entries(pub_dir: Path, filename: str) -> list[dict[str, Any]]:
+def in_date_range(date_str: str, start_date: str | None = None, end_date: str | None = None) -> bool:
+    if not start_date and not end_date:
+        return True
+    if not date_str:
+        return False
+
+    lo = f"{start_date}-01-01"[:10] if start_date else "0000-01-01"
+    hi = f"{end_date}-12-31"[:10] if end_date else "9999-12-31"
+    entry_lo = f"{date_str}-01-01"[:10]
+    entry_hi = f"{date_str}-12-31"[:10]
+    return entry_hi >= lo and entry_lo <= hi
+
+
+def load_category_entries(
+    pub_dir: Path,
+    filename: str,
+    start_date: str | None = None,
+    end_date: str | None = None,
+) -> list[dict[str, Any]]:
     raw_data = load_yaml(pub_dir / filename)
     entries: list[dict[str, Any]] = []
     for raw in raw_data.values():
@@ -77,6 +95,8 @@ def load_category_entries(pub_dir: Path, filename: str) -> list[dict[str, Any]]:
             continue
         entry = dict(raw)
         entry["date"] = format_date(entry.get("date"))
+        if not in_date_range(entry["date"], start_date, end_date):
+            continue
         entries.append(entry)
 
     entries.sort(key=lambda e: e.get("date", ""), reverse=True)
@@ -91,10 +111,13 @@ def format_authors_latex(authors: list[Any], highlight_name: str = "Nicholas W. 
         escaped = escape_latex(name)
         if name == highlight_name:
             escaped = rf"\textbf{{{escaped}}}"
-        if "roles" in author and author["roles"] == "trainee":
-            escaped += contribution_symbols["trainee"]
-        if "notes" in author and author["notes"] == "equal":
-            escaped += contribution_symbols["equal"]
+        if isinstance(author, dict):
+            roles = author.get("roles")
+            if roles == "trainee" or (isinstance(roles, list) and "trainee" in roles):
+                escaped += contribution_symbols["trainee"]
+            notes = author.get("notes")
+            if notes == "equal" or (isinstance(notes, list) and "equal" in notes):
+                escaped += contribution_symbols["equal"]
         formatted.append(escaped)
 
     if len(formatted) == 0:
@@ -141,7 +164,12 @@ def entry_to_latex_item(entry: dict[str, Any], include_contribution: bool = Fals
     return r"  \cvlistitem{" + body + r"}"
 
 
-def build_latex(pub_dir: Path, include_contribution: bool = False) -> str:
+def build_latex(
+    pub_dir: Path,
+    include_contribution: bool = False,
+    start_date: str | None = None,
+    end_date: str | None = None,
+) -> str:
     sections: list[str] = [
         "% Auto-generated from publication YAML files",
         "% Requires \\usepackage[hidelinks]{hyperref}",
@@ -149,7 +177,12 @@ def build_latex(pub_dir: Path, include_contribution: bool = False) -> str:
 
     for filename in PUBLICATION_FILES:
         category = filename.removesuffix(".yaml")
-        entries = load_category_entries(pub_dir, filename)
+        entries = load_category_entries(
+            pub_dir,
+            filename,
+            start_date=start_date,
+            end_date=end_date,
+        )
         if not entries:
             continue
 
@@ -168,6 +201,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate LaTeX publications list from YAML files.")
     parser.add_argument("--pub-dir", type=Path, default=Path("../academic-data/publications"))
     parser.add_argument("--output", type=Path, default=Path("publications.tex"))
+    parser.add_argument("--start-date", default=None, help="Inclusive start date (YYYY, YYYY-MM, or YYYY-MM-DD).")
+    parser.add_argument("--end-date", default=None, help="Inclusive end date (YYYY, YYYY-MM, or YYYY-MM-DD).")
     parser.add_argument(
         "--include-contribution",
         action="store_true",
@@ -175,7 +210,12 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    tex_content = build_latex(args.pub_dir, include_contribution=args.include_contribution)
+    tex_content = build_latex(
+        args.pub_dir,
+        include_contribution=args.include_contribution,
+        start_date=args.start_date,
+        end_date=args.end_date,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(tex_content, encoding="utf-8")
     print(f"Wrote LaTeX publications to {args.output}")
