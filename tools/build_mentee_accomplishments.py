@@ -79,7 +79,9 @@ def date_sort_key(entry: dict[str, Any]) -> str:
     return f"{raw}-12-31"[:10] if raw else ""
 
 
-def in_date_range(entry: dict[str, Any], start_date: str | None = None, end_date: str | None = None) -> bool:
+def in_date_range(
+    entry: dict[str, Any], start_date: str | None = None, end_date: str | None = None
+) -> bool:
     if not start_date and not end_date:
         return True
     raw = format_date_val(entry.get("date") or entry.get("start_date") or "")
@@ -152,11 +154,13 @@ def build_latex(
     end_date: str | None = None,
 ) -> str:
     awards = [
-        a for a in (data.get("awards") or [])
+        a
+        for a in (data.get("awards") or [])
         if isinstance(a, dict) and in_date_range(a, start_date, end_date)
     ]
     presentations = [
-        p for p in (data.get("presentations") or [])
+        p
+        for p in (data.get("presentations") or [])
         if isinstance(p, dict) and in_date_range(p, start_date, end_date)
     ]
 
@@ -184,11 +188,27 @@ def build_latex(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate LaTeX mentee accomplishments section.")
-    parser.add_argument("--input", type=Path, default=Path("../academic-data/mentoring/mentee_accomplishments.yaml"))
-    parser.add_argument("--output", type=Path, default=Path("mentee_accomplishments.tex"))
-    parser.add_argument("--start-date", default=None, help="Inclusive start date (YYYY, YYYY-MM, or YYYY-MM-DD).")
-    parser.add_argument("--end-date", default=None, help="Inclusive end date (YYYY, YYYY-MM, or YYYY-MM-DD).")
+    parser = argparse.ArgumentParser(
+        description="Generate LaTeX mentee accomplishments section."
+    )
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("../academic-data/mentoring/mentee_accomplishments.yaml"),
+    )
+    parser.add_argument(
+        "--output", type=Path, default=Path("mentee_accomplishments.tex")
+    )
+    parser.add_argument(
+        "--start-date",
+        default=None,
+        help="Inclusive start date (YYYY, YYYY-MM, or YYYY-MM-DD).",
+    )
+    parser.add_argument(
+        "--end-date",
+        default=None,
+        help="Inclusive end date (YYYY, YYYY-MM, or YYYY-MM-DD).",
+    )
     args = parser.parse_args()
 
     with args.input.open("r", encoding="utf-8") as f:

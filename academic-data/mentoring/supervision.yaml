@@ -8,46 +8,74 @@ phds:
   institution: Cornell University
   start_date: 2025-09-10
   notes:
-  - primary_advisor: Vivek Srikrishnan
+  - "Primary Advisor: Vivek Srikrishnan"
 
 - name: Sagar Kumar
   institution: Northeastern University
   start_date: 2025-12-01
   end_date: 2026-08-05
   notes:
-  - primary_advisor: Brooke Foucault Welles
-  - first_placement: Postdoctoral Researcher at University of Düsseldorf
+  - "Primary Advisor: Brooke Foucault Welles"
+  - "First Placement: Postdoctoral Researcher at University of Düsseldorf"
 
 - name: Alyssa Smith
   institution: Northeastern University
   start_date: 2025-01-27
   end_date: 2026-03-16
   notes:
-  - primary_advisor: Brooke Foucault Welles
-  - first_placement: Assistant Professor at the College of the Holy Cross
+  - "Primary Advisor: Brooke Foucault Welles"
+  - "First Placement: Assistant Professor at the College of the Holy Cross"
 
 - name: Abhay Gupta
   institution: University of Virginia
   start_date: 2025-08-18
 
-- name: Andy Grieve
+rotations:
+- name: Michael Leonard
   institution: University of Virginia
-  start_date: 2025-05-02
-  notes:
-  - primary_advisor: Katja Kasimatis
+  start_date: 2026-01-12
+  end_date: 2026-04-28
 
+- name: Kuankuan Hu
+  institution: University of Virginia
+  start_date: 2025-08-25
+  end_date: 2025-12-09
+
+committees:
 - name: Charlotte Greene
   institution: University of Virginia
   start_date: 2025-04-03
   notes:
-  - primary_advisor: Butch Brodie
+  - "EXPAND Co-mentor"
+  - "Primary Advisor: Butch Brodie"
 
-Master's Students:
+- name: Andy Grieve
+  institution: University of Virginia
+  start_date: 2025-05-02
+  notes:
+  - "EXPAND Co-mentor"
+  - "Primary Advisor: Katja Kasimatis"
+- name: Kuankuan Hu
+  institution: University of Virginia
+  role: First reader
+  start_date: 2026-08
+- name: Michael Leonard
+  institution: University of Virginia
+  start_date: 2026-08
+- name: Shu Wu
+  institution: University of Virginia
+  start_date: 2026-09
+- name: Jiahuan Liu
+  institution: University of Virginia
+  role: First reader
+  start_date: 2026-09
+
+masters:
 - name: Will Thompson
   institution: University of Vermont
   start_date: 2023
   notes:
-  - primary_advisor: Jean-Gabriel Young
+  - "Primary Advisor: Jean-Gabriel Young"
 
 - name: Erik Weis
   institution: University of Vermont
@@ -120,14 +148,3 @@ undergrads:
   end_date: 2022-05
   notes:
   - Co-mentored with Juan G. Restrepo and Heather Zinn Brooks
-
-Rotation students:
-- name: Michael Leonard
-  institution: University of Virginia
-  start_date: 2026-01-12
-  end_date: 2026-04-28
-
-- name: Kuankuan Hu
-  institution: University of Virginia
-  start_date: 2025-08-25
-  end_date: 2025-12-09
