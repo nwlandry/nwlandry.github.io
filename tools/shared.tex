@@ -1,0 +1,63 @@
+\usepackage[T1]{fontenc} % Recommended for better font encoding
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{etaremune} % reverse enumerate (for pubs if desired)
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{ifthen}
+
+\definecolor{goodblue}{RGB}{0, 91, 187}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=goodblue,
+    linkcolor=black,
+    pdftitle={Curriculum Vitae - Nicholas W. Landry},
+    pdfauthor={Nicholas W. Landry},
+    pdfsubject={Academic CV},
+    pdflang={en},
+    pdfdisplaydoctitle=true, 
+}
+
+\usepackage{blindtext}
+\usepackage[a-2u]{pdfx}
+
+\newcommand{\preuva}{Prior to Initial Appointment (Pre-UVA, Through July 2024)}
+\newcommand{\postuva}{Since Initial Appointment (UVA, August 2024--Present)}
+
+% --------------------------------------------------
+% Formatting
+% --------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\large}{}{0em}{}
+\titlespacing{\subsection}{0pt}{2pt}{2pt}
+
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=*}
+
+\renewcommand{\labelitemi}{{\color{goodblue}\scalebox{1.25}{$\circ$}}}
+
+% --------------------------------------------------
+% Custom CV Commands
+% --------------------------------------------------
+
+% Right-aligned date entry
+\newcommand{\cventry}[5]{
+  \textbf{#2} \hfill \textbf{#4}\\
+  #3 \hfill \textit{#1}
+  \ifthenelse{\equal{#5}{}}{\\[-0.2in]}{\\\textit{#5}}
+}
+
+% Simple publication / bullet item
+\newcommand{\cvlistitem}[1]{
+  \item #1
+}

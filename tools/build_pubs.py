@@ -69,16 +69,37 @@ def extract_year(date_str: str) -> str:
     return match.group(1) if match else date_str
 
 
+def to_bound(date_str: str, is_end: bool) -> str:
+    """Normalize YYYY, YYYY-MM, or YYYY-MM-DD to a comparable YYYY-MM-DD bound."""
+    s = date_str.strip()
+    parts = s.split("-")
+    if len(parts) == 1 and len(parts[0]) == 4:
+        return f"{parts[0]}-12-31" if is_end else f"{parts[0]}-01-01"
+    if len(parts) == 2 and len(parts[0]) == 4:
+        year, month = parts[0], parts[1].zfill(2)
+        if not is_end:
+            return f"{year}-{month}-01"
+        # Last day of month (handles leap years via datetime/calendar)
+        y_int, m_int = int(year), int(month)
+        if m_int == 12:
+            return f"{y_int:04d}-12-31"
+        next_month = date(y_int + (1 if m_int == 12 else 0), (m_int % 12) + 1, 1)
+        from datetime import timedelta
+        last_day = next_month - timedelta(days=1)
+        return last_day.strftime("%Y-%m-%d")
+    return s[:10]
+
+
 def in_date_range(date_str: str, start_date: str | None = None, end_date: str | None = None) -> bool:
     if not start_date and not end_date:
         return True
     if not date_str:
         return False
 
-    lo = f"{start_date}-01-01"[:10] if start_date else "0000-01-01"
-    hi = f"{end_date}-12-31"[:10] if end_date else "9999-12-31"
-    entry_lo = f"{date_str}-01-01"[:10]
-    entry_hi = f"{date_str}-12-31"[:10]
+    lo = to_bound(start_date, is_end=False) if start_date else "0000-01-01"
+    hi = to_bound(end_date, is_end=True) if end_date else "9999-12-31"
+    entry_lo = to_bound(date_str, is_end=False)
+    entry_hi = to_bound(date_str, is_end=True)
     return entry_hi >= lo and entry_lo <= hi
 
 
@@ -169,12 +190,13 @@ def build_latex(
     include_contribution: bool = False,
     start_date: str | None = None,
     end_date: str | None = None,
+    divide_date: str | None = None,
+    divide_text: str | None = None
 ) -> str:
     sections: list[str] = [
         "% Auto-generated from publication YAML files",
         "% Requires \\usepackage[hidelinks]{hyperref}",
     ]
-
     for filename in PUBLICATION_FILES:
         category = filename.removesuffix(".yaml")
         entries = load_category_entries(
@@ -188,9 +210,26 @@ def build_latex(
 
         heading = CATEGORY_HEADINGS.get(category, escape_latex(category.replace("_", " ").title()))
         sections.append("")
-        # sections.append(rf"\section*{{{heading}}}")
-        sections.append(r"\begin{itemize}")
-        for entry in entries:
+        sections.append(rf"\subsection*{{{heading}}}")
+
+        divider_cutoff = to_bound(divide_date, is_end=False) if divide_date else None
+        divider_text = divide_text if divide_text else f"Prior to {divide_date}"
+        divider_inserted = False
+
+        for i, entry in enumerate(entries):
+            entry_dt = to_bound(entry["date"], is_end=False) if entry.get("date") else ""
+            if i == 0:
+                if divider_cutoff and not divider_inserted and entry_dt and entry_dt < divider_cutoff:
+                    sections.append(r"\noindent\hrulefill " + divider_text + r"\hrulefill\par")
+                    sections.append(r"\begin{itemize}")
+                    divider_inserted = True
+                else:
+                    sections.append(r"\begin{itemize}")
+            elif divider_cutoff and not divider_inserted and entry_dt and entry_dt < divider_cutoff:
+                sections.append(r"\end{itemize}")
+                sections.append(r"\noindent\hrulefill " + divider_text + r"\hrulefill\par")
+                sections.append(r"\begin{itemize}")
+                divider_inserted = True
             sections.append(entry_to_latex_item(entry, include_contribution=include_contribution) + "\n")
         sections.append(r"\end{itemize}")
 
@@ -203,6 +242,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("publications.tex"))
     parser.add_argument("--start-date", default=None, help="Inclusive start date (YYYY, YYYY-MM, or YYYY-MM-DD).")
     parser.add_argument("--end-date", default=None, help="Inclusive end date (YYYY, YYYY-MM, or YYYY-MM-DD).")
+    parser.add_argument("--divide-date", default=None, help="Date to use as the cutoff for dividing the publication list.")
+    parser.add_argument("--divide-text", default=None, help="Text to display for the divider (default: 'Prior to {divide_date}').")
     parser.add_argument(
         "--include-contribution",
         action="store_true",
@@ -215,6 +256,8 @@ def main() -> None:
         include_contribution=args.include_contribution,
         start_date=args.start_date,
         end_date=args.end_date,
+        divide_date=args.divide_date,
+        divide_text=args.divide_text
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(tex_content, encoding="utf-8")

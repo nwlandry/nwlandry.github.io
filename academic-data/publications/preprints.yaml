@@ -7,7 +7,7 @@ kaiser__2026:
     roles: trainee
   - name: Nicholas W. Landry
     roles: senior
-  id: In Preparation
+  id: In Preparation for submission to Nature Human Behaviour
   date: 2026
   contribution: Conceived of the project and supervised the data collection, analysis, and writing.
 
@@ -22,7 +22,7 @@ grieve_sampling_2026:
   - name: Katja R. Kasimatis
     roles: senior
     notes: equal
-  id: In Preparation
+  id: In Preparation for submission to PNAS
   date: 2026
   contribution: Conceived of and led the design and analysis of the computational component of the project.
 
@@ -34,7 +34,7 @@ landry_sampling_2026:
   - name: Yifei Luo
     roles: trainee
   - name: Philip S. Chodrow
-  id: In Preparation
+  id: In Preparation for submission to the Journal of Complex Networks
   date: 2026
   contribution: Conceived of the project and led the conception, design, analysis, and writing.
 
@@ -121,7 +121,7 @@ gupta_interplay_2026:
     - name: Nicholas W. Landry
       roles: senior
   date: 2026-05-12
-  id: 'arXiv:2605.12773'
+  id: 'arXiv:2605.12773, R&R at the Journal of Theoretical Biology'
   preprint: https://arxiv.org/abs/2605.12773
   code: https://github.com/AbhayGupta115/HeterogenousCommunities
   contribution: Conceived the project and led the design, analysis, writing, and editing.
