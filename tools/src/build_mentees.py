@@ -94,7 +94,7 @@ def main() -> None:
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path("../academic-data/mentoring/supervision.yaml"),
+        default=Path("../../academic-data/mentoring/supervision.yaml"),
         help="Path to supervision.yaml",
     )
     parser.add_argument(

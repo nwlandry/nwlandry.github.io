@@ -1,73 +1,113 @@
 journals:
   - venue: Nature Physics
     date: 2026-11-24
+
   - venue: Physical Review Letters
     date: 2026-09-30
+
   - venue: Nature Physics
     date: 2026-09-16
+
   - venue: Physical Review Letters
     date: 2026-06-28
+
   - venue: Nature Communication Physics
     date: 2026-06-13
+
   - venue: SIAM Life Sciences
     date: 2026-05-13
+
   - venue: Nature Communication Physics
     date: 2026-04-26
+
   - venue: Science Advances
     date: 2026-03-22
+
   - venue: Connections
     date: 2026-03-22
+
   - venue: Nature Communication Physics
     date: 2026-03-08
+
   - venue: Physical Review Letters
     date: 2026-02-22
+
   - venue: Science Advances
     date: 2025-11-09
+
   - venue: Nature Communication Physics
     date: 2025-10-22
+
   - venue: Nature Communication Physics
     date: 2025-10-01
+
   - venue: Chaos
     date: 2025-08-23
+
   - venue: Nature Communication Physics
     date: 2025-07-31
+
   - venue: PLoS Complex Systems
     date: 2025-07-21
+
   - venue: Science Advances
     date: 2025-07-14
+
   - venue: Nature Communication Physics
     date: 2025-07-03
+
   - venue: Science Advances
     date: 2025-04-15
+
   - venue: PLoS Complex Systems
     date: 2025-04-01
+
   - venue: PLoS ONE
     date: 2025-03-26
+
   - venue: Nature Communication Physics
     date: 2025-03-24
+
   - venue: PLoS ONE
     date: 2025-01-28
+
   - venue: Chaos
     date: 2024-12-20
+
   - venue: Physical Review Letters
     date: 2024-12-10
+
   - venue: Nature Communication Physics
     date: 2024-12-02
+
   - venue: Mathematical Biosciences
     date: 2024-10-19
+
   - venue: Mathematical Biosciences
     date: 2024-09-02
+
   - venue: Journal of Epidemiology and Global Health
     date: 2024-09-02
+
   - venue: BMC Bioinformatics
     date: 2024-08-13
+
+
+  # - venue: Nature Communication Physics
+  #   date: 2021-07-01
+
+
+  # - venue: Nature Communication Physics
+  #   date: 2021-07-01
 
 books:
   - venue: Oxford University Press
     date: 2026-11-29
-    
-conferences:
-  - venue: Algorithm Engineering and Experiments
 
-grants:
-  - venue: University of Tennessee Chattanooga Centers of Excellence Grants Program
+# conferences:
+#   - venue: Algorithm Engineering and Experiments
+#     date: 2021-08-28
+
+# grants:
+#   - venue: University of Tennessee Chattanooga Centers of Excellence Grants Program
+#     date: 2021-08-28

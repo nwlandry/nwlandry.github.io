@@ -170,7 +170,7 @@ def main() -> None:
         description="Generate LaTeX publications list from YAML files."
     )
     parser.add_argument(
-        "--pub-dir", type=Path, default=Path("../academic-data/publications")
+        "--pub-dir", type=Path, default=Path("../../academic-data/publications")
     )
     parser.add_argument("--output", type=Path, default=Path("publications.tex"))
     parser.add_argument(

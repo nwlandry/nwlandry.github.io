@@ -141,7 +141,7 @@ def build_latex(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate LaTeX teaching section from YAML files.")
-    parser.add_argument("--teaching-dir", type=Path, default=Path("../academic-data/teaching"))
+    parser.add_argument("--teaching-dir", type=Path, default=Path("../../academic-data/teaching"))
     parser.add_argument("--output", type=Path, default=Path("teaching.tex"))
     parser.add_argument("--start-date", default=None)
     parser.add_argument("--end-date", default=None)

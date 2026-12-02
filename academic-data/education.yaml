@@ -6,8 +6,8 @@ phd:
   institution: University of Colorado Boulder
   location: Boulder, CO
   details:
-  - advisor: Juan G. Restrepo
-  - dissertation: 'Contagion on Complex Systems: Structure and Dynamics'
+  - "Advisor: Juan G. Restrepo"
+  - "Dissertation: 'Contagion on Complex Systems: Structure and Dynamics'"
 
 ms:
   start_date: 2017-08-28
@@ -15,7 +15,6 @@ ms:
   degree: MS in Applied Mathematics
   institution: University of Colorado Boulder
   location: Boulder, CO
-  details: []
 
 bs:
   start_date: 2010-08-30

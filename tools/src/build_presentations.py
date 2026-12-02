@@ -118,7 +118,7 @@ def main() -> None:
         description="Generate LaTeX presentations section from YAML files."
     )
     parser.add_argument(
-        "--pres-dir", type=Path, default=Path("../academic-data/presentations")
+        "--pres-dir", type=Path, default=Path("../../academic-data/presentations")
     )
     parser.add_argument("--output", type=Path, default=Path("presentations.tex"))
     parser.add_argument(

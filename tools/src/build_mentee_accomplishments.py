@@ -135,7 +135,7 @@ def main() -> None:
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path("../academic-data/mentoring/mentee_accomplishments.yaml"),
+        default=Path("../../academic-data/mentoring/mentee_accomplishments.yaml"),
     )
     parser.add_argument(
         "--output", type=Path, default=Path("mentee_accomplishments.tex")

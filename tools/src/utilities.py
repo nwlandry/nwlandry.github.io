@@ -253,7 +253,7 @@ def render_items_with_divider(
     """Render (sort_date_yyyy_mm_dd, latex_item_str) tuples with optional date divider."""
     cutoff = to_bound(divide_date, is_end=False) if divide_date else None
     label = divide_text if divide_text is not None else f"Prior to {escape_latex(divide_date)}"
-    divider_tex = rf"\noindent\hrulefill {label}\hrulefill\par"
+    divider_tex = rf"\noindent\hrulefill \ {label} \ \hrulefill\par"
 
     lines: list[str] = []
     divider_inserted = False

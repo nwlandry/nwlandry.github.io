@@ -143,9 +143,9 @@ def _normalize_review_item(category: str, raw_item: Any) -> dict[str, Any] | Non
     }
 
 
-def _format_year_summary_item(
+def _format_year_review_row(
     year: str, cat_items: dict[str, list[dict[str, Any]]], detailed: bool
-) -> str:
+) -> tuple[str, str]:
     total = sum(len(v) for v in cat_items.values())
     year_tex = escape_latex(year)
 
@@ -154,25 +154,26 @@ def _format_year_summary_item(
         if not items:
             continue
         label = escape_latex(REVIEW_CATEGORY_LABELS.get(cat, cat.replace("_", " ").title()))
+        venue_counts = Counter(it["venue"] for it in items)
+        venue_strs = [
+            f"{escape_latex(v)} ({c})" if c > 1 else escape_latex(v)
+            for v, c in venue_counts.most_common()
+        ]
         if detailed:
-            venue_counts = Counter(it["venue"] for it in items)
-            venue_strs = [
-                f"{escape_latex(v)} ({c})" if c > 1 else escape_latex(v)
-                for v, c in venue_counts.most_common()
-            ]
             breakdown_parts.append(f"{label} [{len(items)}]: {', '.join(venue_strs)}")
         else:
-            breakdown_parts.append(f"{label}: {len(items)}")
+            breakdown_parts.append(f"{label} ({len(items)}): {', '.join(venue_strs)}")
 
-    header = rf"\textbf{{{year_tex}}} ({total} {'review' if total == 1 else 'reviews'})"
+    header = f"{year_tex} ({total} {'review' if total == 1 else 'reviews'})"
     if not breakdown_parts:
-        return rf"  \cvlistitem{{{header}}}"
-
-    if detailed:
+        tex = rf"  \cvlistitem{{{header}}}"
+    elif detailed:
         detail_tex = r"\\".join(rf"\textit{{{part}}}" for part in breakdown_parts)
-        return rf"  \cvlistitem{{{header}\\{detail_tex}}}"
+        tex = rf"  \cvlistitem{{{header}\\{detail_tex}}}"
+    else:
+        tex = rf"  \cvlistitem{{{header}: {'; '.join(breakdown_parts)}}}"
 
-    return rf"  \cvlistitem{{{header}: {', '.join(breakdown_parts)}}}"
+    return (f"{year}-12-31", tex)
 
 
 def _build_peer_review_section(
@@ -181,7 +182,7 @@ def _build_peer_review_section(
     end_date: str | None = None,
     divide_date: str | None = None,
     divide_text: str | None = None,
-    by_year: bool = False,
+    by_year: bool = True,
     detailed: bool = False,
     include_undated: bool = False,
 ) -> list[str]:
@@ -208,7 +209,9 @@ def _build_peer_review_section(
     out: list[str] = []
 
     if by_year:
-        by_year_map: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
+        by_year_map: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(
+            lambda: defaultdict(list)
+        )
         for item in dated_items:
             yr = extract_year(item["norm_date"]) or item["norm_date"][:4]
             by_year_map[yr][item["category"]].append(item)
@@ -216,23 +219,38 @@ def _build_peer_review_section(
         if by_year_map:
             sorted_years = sorted(by_year_map.keys(), reverse=True)
             rows = [
-                (f"{yr}-01-01", _format_year_summary_item(yr, by_year_map[yr], detailed=detailed))
+                _format_year_review_row(yr, by_year_map[yr], detailed=detailed)
                 for yr in sorted_years
             ]
             out.extend(["", r"\subsection{Peer Review by Year}"])
-            out.extend(render_items_with_divider(rows, divide_date=divide_date, divide_text=divide_text))
+            out.extend(
+                render_items_with_divider(
+                    rows, divide_date=divide_date, divide_text=divide_text
+                )
+            )
 
         if include_undated and undated_by_cat:
             undated_lines: list[str] = []
             for cat, venues in undated_by_cat.items():
-                label = escape_latex(REVIEW_CATEGORY_LABELS.get(cat, cat.replace("_", " ").title()))
+                label = escape_latex(
+                    REVIEW_CATEGORY_LABELS.get(cat, cat.replace("_", " ").title())
+                )
                 venue_tex = ", ".join(escape_latex(v) for v in venues)
-                undated_lines.append(rf"  \cvlistitem{{\textbf{{{label}:}} {venue_tex}}}")
+                undated_lines.append(
+                    rf"  \cvlistitem{{\textbf{{{label}:}} {venue_tex}}}"
+                )
             if undated_lines:
-                out.extend(["", r"\subsection{Additional Peer Review Venues}", r"\begin{itemize}", *undated_lines, r"\end{itemize}"])
+                out.extend(
+                    [
+                        "",
+                        r"\subsection{Additional Peer Review Venues (Undated)}",
+                        r"\begin{itemize}",
+                        *undated_lines,
+                        r"\end{itemize}",
+                    ]
+                )
         return out
 
-    # Grouped summary by category (with optional dated filtering)
     grouped_lines: list[str] = []
     for category, raw_list in data.items():
         if not isinstance(raw_list, list):
@@ -251,17 +269,27 @@ def _build_peer_review_section(
                 venues.append(item["venue"])
 
         if venues:
-            label = escape_latex(REVIEW_CATEGORY_LABELS.get(cat_key, cat_key.replace("_", " ").title()))
+            label = escape_latex(
+                REVIEW_CATEGORY_LABELS.get(cat_key, cat_key.replace("_", " ").title())
+            )
             counts = Counter(venues)
             venue_strs = [
                 f"{escape_latex(v)} ({c})" if c > 1 else escape_latex(v)
                 for v, c in counts.items()
             ]
-            grouped_lines.append(rf"  \cvlistitem{{\textbf{{{label}:}} {', '.join(venue_strs)}}}")
+            grouped_lines.append(
+                rf"  \cvlistitem{{\textbf{{{label}:}} {', '.join(venue_strs)}}}"
+            )
 
     if not grouped_lines:
         return []
-    return ["", r"\subsection{Peer Review}", r"\begin{itemize}", *grouped_lines, r"\end{itemize}"]
+    return [
+        "",
+        r"\subsection{Peer Review}",
+        r"\begin{itemize}",
+        *grouped_lines,
+        r"\end{itemize}",
+    ]
 
 
 def build_latex(
@@ -270,7 +298,7 @@ def build_latex(
     end_date: str | None = None,
     divide_date: str | None = None,
     divide_text: str | None = None,
-    peer_review_by_year: bool = False,
+    peer_review_by_year: bool = True,
     detailed_reviews: bool = False,
     include_undated: bool = False,
 ) -> str:
@@ -342,7 +370,7 @@ def main() -> None:
     parser.add_argument(
         "--service-dir",
         type=Path,
-        default=Path("../academic-data/service"),
+        default=Path("../../academic-data/service"),
         help="Directory containing service YAML files.",
     )
     parser.add_argument("--output", type=Path, default=Path("service.tex"))
@@ -367,19 +395,19 @@ def main() -> None:
         help="Text to display for the divider (default: 'Prior to {divide_date}').",
     )
     parser.add_argument(
-        "--peer-review-by-year",
+        "--no-peer-review-by-year",
         action="store_true",
-        help="Break out peer review activity by year instead of grouping solely by category.",
+        help="Group peer review solely by category rather than breaking out by year.",
     )
     parser.add_argument(
         "--detailed-reviews",
         action="store_true",
-        help="Include per-venue counts within each year when --peer-review-by-year is set.",
+        help="Include per-venue counts within each year when peer review is broken out by year.",
     )
     parser.add_argument(
         "--include-undated",
         action="store_true",
-        help="Include undated review entries when date filters or --peer-review-by-year are used.",
+        help="Include undated review entries when date filters or yearly breakdown are used.",
     )
     args = parser.parse_args()
 
@@ -389,7 +417,7 @@ def main() -> None:
         end_date=args.end_date,
         divide_date=args.divide_date,
         divide_text=args.divide_text,
-        peer_review_by_year=args.peer_review_by_year,
+        peer_review_by_year=not args.no_peer_review_by_year,
         detailed_reviews=args.detailed_reviews,
         include_undated=args.include_undated,
     )

@@ -20,8 +20,8 @@ academic:
   institution: University of Vermont
   location: Burlington, VT
 
-Industry:
-- dates: 2021-05-18
+industry:
+- start_date: 2021-05-18
   end_date: 2022-05-05
   title: PhD Intern in the Data Sciences and Analytics Group
   institution: Pacific Northwest National Laboratory
