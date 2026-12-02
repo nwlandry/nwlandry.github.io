@@ -1,27 +1,18 @@
 from __future__ import annotations
 
 import argparse
-import re
-from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-import yaml
-
-MONTH_NAMES = {
-    "01": "January",
-    "02": "February",
-    "03": "March",
-    "04": "April",
-    "05": "May",
-    "06": "June",
-    "07": "July",
-    "08": "August",
-    "09": "September",
-    "10": "October",
-    "11": "November",
-    "12": "December",
-}
+from utilities import (
+    entry_in_date_range,
+    escape_latex,
+    format_date_span,
+    format_human_date,
+    load_yaml,
+    render_items_with_divider,
+    span_bounds,
+)
 
 FORMAT_LABELS = {
     "oral": "Oral presentation",
@@ -29,69 +20,15 @@ FORMAT_LABELS = {
     "talk": "Talk",
 }
 
-LATEX_SPECIAL_CHARS = {
-    "&": r"\&",
-    "%": r"\%",
-    "$": r"\$",
-    "#": r"\#",
-    "_": r"\_",
-    "{": r"\{",
-    "}": r"\}",
-    "~": r"\textasciitilde{}",
-    "^": r"\textasciicircum{}",
-}
 
-LATEX_ESCAPE_RE = re.compile(r"([&%$#_{}~^])")
-
-
-def escape_latex(text: Any) -> str:
-    if text is None:
-        return ""
-    s = str(text).replace("\\", r"\textbackslash{}")
-    return LATEX_ESCAPE_RE.sub(lambda m: LATEX_SPECIAL_CHARS[m.group(1)], s)
-
-
-def format_date_val(value: Any) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, (date, datetime)):
-        return value.strftime("%Y-%m-%d")
-    return str(value).strip()
-
-
-def human_date(date_str: str) -> str:
-    s = date_str.strip()
-    if not s:
-        return ""
-    parts = s.split("-")
-    if len(parts) == 3:
-        y, m, d = parts
-        month = MONTH_NAMES.get(m, m)
-        return f"{month} {int(d)}, {y}"
-    if len(parts) == 2:
-        y, m = parts
-        return f"{MONTH_NAMES.get(m, m)} {y}"
-    return s
-
-
-def date_sort_key(entry: dict[str, Any]) -> str:
-    raw = format_date_val(entry.get("date") or entry.get("start_date") or "")
-    return f"{raw}-12-31"[:10] if raw else ""
-
-
-def in_date_range(
-    entry: dict[str, Any], start_date: str | None = None, end_date: str | None = None
-) -> bool:
-    if not start_date and not end_date:
-        return True
-    raw = format_date_val(entry.get("date") or entry.get("start_date") or "")
-    if not raw:
-        return False
-    lo = f"{start_date}-01-01"[:10] if start_date else "0000-01-01"
-    hi = f"{end_date}-12-31"[:10] if end_date else "9999-12-31"
-    entry_lo = f"{raw}-01-01"[:10]
-    entry_hi = f"{raw}-12-31"[:10]
-    return entry_hi >= lo and entry_lo <= hi
+def entry_sort_key(entry: dict[str, Any]) -> str:
+    if (
+        entry.get("date") is not None
+        and entry.get("start_date") is None
+        and entry.get("end_date") is None
+    ):
+        return span_bounds(None, None, single_val=entry.get("date"))[0]
+    return span_bounds(entry.get("start_date"), entry.get("end_date"))[0]
 
 
 def format_award_item(award: dict[str, Any]) -> str:
@@ -106,25 +43,17 @@ def format_award_item(award: dict[str, Any]) -> str:
     if award.get("nominated_by"):
         extra.append(f"nominated by {escape_latex(award['nominated_by'])}")
 
-    date_str = format_date_val(award.get("date"))
-    start_str = format_date_val(award.get("start_date"))
-    end_str = format_date_val(award.get("end_date"))
-
-    if date_str:
-        date_tex = escape_latex(human_date(date_str))
-    elif start_str or end_str:
-        s_tex = escape_latex(human_date(start_str)) if start_str else ""
-        e_tex = escape_latex(human_date(end_str)) if end_str else ""
-        date_tex = f"{s_tex}--{e_tex}" if (s_tex and e_tex) else (s_tex or e_tex)
+    if award.get("date") is not None:
+        date_tex = escape_latex(format_human_date(award.get("date")))
     else:
-        date_tex = ""
+        date_tex = format_date_span(award)
 
     line = f"{mentee}, {title}"
     if extra:
         line += f" ({', '.join(extra)})"
     if date_tex:
         line += f", {date_tex}"
-    return f"  \\cvlistitem{{{line}}}."
+    return rf"  \cvlistitem{{{line}.}}"
 
 
 def format_presentation_item(pres: dict[str, Any]) -> str:
@@ -132,7 +61,7 @@ def format_presentation_item(pres: dict[str, Any]) -> str:
     title = escape_latex(pres.get("title", ""))
     event = escape_latex(pres.get("event", ""))
     location = escape_latex(pres.get("location", ""))
-    date_tex = escape_latex(human_date(format_date_val(pres.get("date"))))
+    date_tex = escape_latex(format_human_date(pres.get("date")))
 
     raw_fmt = str(pres.get("format", "")).strip().lower()
     fmt_label = FORMAT_LABELS.get(raw_fmt, escape_latex(pres.get("format", "")))
@@ -144,28 +73,30 @@ def format_presentation_item(pres: dict[str, Any]) -> str:
     if fmt_label:
         line += f" [{escape_latex(fmt_label)}]"
     if venue_str:
-        line += f". \\textit{{{venue_str}}}"
-    return f"  \\cvlistitem{{{line}}}."
+        line += rf". \textit{{{venue_str}}}"
+    return rf"  \cvlistitem{{{line}.}}"
 
 
 def build_latex(
     data: dict[str, Any],
     start_date: str | None = None,
     end_date: str | None = None,
+    divide_date: str | None = None,
+    divide_text: str | None = None,
 ) -> str:
     awards = [
         a
         for a in (data.get("awards") or [])
-        if isinstance(a, dict) and in_date_range(a, start_date, end_date)
+        if isinstance(a, dict) and entry_in_date_range(a, start_date, end_date)
     ]
     presentations = [
         p
         for p in (data.get("presentations") or [])
-        if isinstance(p, dict) and in_date_range(p, start_date, end_date)
+        if isinstance(p, dict) and entry_in_date_range(p, start_date, end_date)
     ]
 
-    awards.sort(key=date_sort_key, reverse=True)
-    presentations.sort(key=date_sort_key, reverse=True)
+    awards.sort(key=entry_sort_key, reverse=True)
+    presentations.sort(key=entry_sort_key, reverse=True)
 
     lines: list[str] = [
         "% Auto-generated from mentee_accomplishments.yaml",
@@ -173,16 +104,26 @@ def build_latex(
     ]
 
     if awards:
-        lines.extend(["", r"\subsection{Awards and Fellowships}", r"\begin{itemize}"])
-        for a in awards:
-            lines.append(format_award_item(a))
-        lines.append(r"\end{itemize}")
+        award_rows = [(entry_sort_key(a), format_award_item(a)) for a in awards]
+        lines.extend(["", r"\subsection{Awards and Fellowships}"])
+        lines.extend(
+            render_items_with_divider(
+                award_rows,
+                divide_date=divide_date,
+                divide_text=divide_text,
+            )
+        )
 
     if presentations:
-        lines.extend(["", r"\subsection{Mentee Presentations}", r"\begin{itemize}"])
-        for p in presentations:
-            lines.append(format_presentation_item(p))
-        lines.append(r"\end{itemize}")
+        pres_rows = [(entry_sort_key(p), format_presentation_item(p)) for p in presentations]
+        lines.extend(["", r"\subsection{Mentee Presentations}"])
+        lines.extend(
+            render_items_with_divider(
+                pres_rows,
+                divide_date=divide_date,
+                divide_text=divide_text,
+            )
+        )
 
     return "\n".join(lines) + "\n"
 
@@ -209,12 +150,28 @@ def main() -> None:
         default=None,
         help="Inclusive end date (YYYY, YYYY-MM, or YYYY-MM-DD).",
     )
+    parser.add_argument(
+        "--divide-date",
+        default=None,
+        help="Date to use as the cutoff for dividing mentee accomplishments.",
+    )
+    parser.add_argument(
+        "--divide-text",
+        default=None,
+        help="Text to display for the divider (default: 'Prior to {divide_date}').",
+    )
     args = parser.parse_args()
 
-    with args.input.open("r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
+    raw = load_yaml(args.input)
+    data = raw if isinstance(raw, dict) else {}
 
-    tex = build_latex(data, start_date=args.start_date, end_date=args.end_date)
+    tex = build_latex(
+        data,
+        start_date=args.start_date,
+        end_date=args.end_date,
+        divide_date=args.divide_date,
+        divide_text=args.divide_text,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(tex, encoding="utf-8")
     print(f"Wrote mentee accomplishments LaTeX to {args.output}")

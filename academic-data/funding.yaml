@@ -1,6 +1,16 @@
+nsf_career_2026:
+  role: PI
+  funder: NSF
+  title: "CAREER: Revisiting the foundations of complex contagion"
+  amount: $591,401
+  start_date: 2027-06-01
+  end_date: 2032-05-31
+  notes:
+    - Pending
+
 uva_sparc_2026:
   role: PI
-  funder: UVA A\&S SPARC Grant
+  funder: UVA A&S SPARC Grant
   url: https://research.as.virginia.edu/seed-funding
   title: Understanding information diffusion on social media through the lens of ideological groups
   amount: $49,322
@@ -28,29 +38,31 @@ nsf_conference_2023:
   role: Co-writer
   funder: NSF Award 2309867
   url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2309867
-  title: 'Conference: Contagion on Complex Social Systems 2023'
-  pi_note: 'PI: Jean-Gabriel Young, University of Vermont'
+  title: "Conference: Contagion on Complex Social Systems 2023"
   amount: $47,838
   start_date: 2023-06-15
   end_date: 2024-05-31
+  notes:
+    - "PI: Jean-Gabriel Young, University of Vermont"
 
 nsf_conference_2022:
   role: Co-writer
   funder: NSF Award 2224051
   url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2224051
-  title: 'Conference: Computational Approaches for Contagion on Complex Social Systems'
-  pi_note: 'PI: Juan G. Restrepo, University of Colorado Boulder'
+  title: "Conference: Computational Approaches for Contagion on Complex Social Systems"
   amount: $34,770
   start_date: 2022-06-15
   end_date: 2023-05-31
+  notes:
+    - "PI: Juan G. Restrepo, University of Colorado Boulder"
 
 nsf_hnds_2021:
   role: Co-writer
   funder: NSF Award 2121905
   url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2121905
-  title: 'HNDS-I: Developing a software library for the analysis and visualization of spreading processes
-    on social hypergraphs'
-  pi_note: 'PI: Juan G. Restrepo, University of Colorado Boulder'
+  title: "HNDS-I: Developing a software library for the analysis and visualization of spreading processes on social hypergraphs"
   amount: $80,193
   start_date: 2021-09-01
   end_date: 2022-08-31
+  notes:
+    - "PI: Juan G. Restrepo, University of Colorado Boulder"

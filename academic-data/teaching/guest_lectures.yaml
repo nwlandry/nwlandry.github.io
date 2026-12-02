@@ -1,22 +1,22 @@
-- title: Professional Skills for the Life Sciences I
-  code: BIOL 8240
+- code: BIOL 8240
+  title: Professional Skills for the Life Sciences I
   institution: University of Virginia
-  activities:
-  - lecture: Managing and Safeguarding Data
-    date: 2024-10-07
-  - lecture: Managing and Safeguarding Data
-    date: 2025-10-06
+  items:
+    - title: Managing and Safeguarding Data
+      date: 2024-10-07
+    - title: Managing and Safeguarding Data
+      date: 2025-10-06
 
-- title: Evolution and Ecology of Infectious Diseases 
-  code: BIOL 4012
+- code: BIOL 4012
+  title: Evolution and Ecology of Infectious Diseases
   institution: University of Virginia
-  activities:
-  - lecture: Heterogeneity in disease transmission
-    date: 2024-10-10
+  items:
+    - title: Heterogeneity in disease transmission
+      date: 2024-10-10
 
-- title: Capstone Seminar in Human Biology I 
-  code: HBIO 4810
+- code: HBIO 4810
+  title: Capstone Seminar in Human Biology I
   institution: University of Virginia
-  activities:
-  - lecture: Why networks and mathematical modeling are important
-    date: 2024-10-16
+  items:
+    - title: Why networks and mathematical modeling are important
+      date: 2024-10-16

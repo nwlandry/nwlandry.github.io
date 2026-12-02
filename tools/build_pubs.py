@@ -4,9 +4,15 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-import yaml
-
-from utilities import escape_latex, extract_year, format_date, in_date_range, to_bound
+from utilities import (
+    escape_latex,
+    extract_year,
+    in_date_range,
+    load_yaml,
+    normalize_date,
+    render_items_with_divider,
+    to_bound,
+)
 
 PUBLICATION_FILES = [
     "articles.yaml",
@@ -33,18 +39,16 @@ def load_category_entries(
     start_date: str | None = None,
     end_date: str | None = None,
 ) -> list[dict[str, Any]]:
-    path = pub_dir / filename
-    if not path.exists():
+    raw_data = load_yaml(pub_dir / filename)
+    if not isinstance(raw_data, dict):
         return []
 
-    with path.open("r", encoding="utf-8") as f:
-        raw_data = yaml.safe_load(f) or []
     entries: list[dict[str, Any]] = []
     for raw in raw_data.values():
         if not isinstance(raw, dict):
             continue
         entry = dict(raw)
-        entry["date"] = format_date(entry.get("date"))
+        entry["date"] = normalize_date(entry.get("date"))
         if in_date_range(entry["date"], start_date, end_date):
             entries.append(entry)
 
@@ -116,47 +120,6 @@ def entry_to_latex_item(
     return rf"  \cvlistitem{{{body}}}"
 
 
-def render_entries_with_divider(
-    entries: list[dict[str, Any]],
-    include_contribution: bool = False,
-    divide_date: str | None = None,
-    divide_text: str | None = None,
-) -> list[str]:
-    cutoff = to_bound(divide_date, is_end=False) if divide_date else None
-    label = (
-        divide_text
-        if divide_text is not None
-        else f"Prior to {escape_latex(divide_date)}"
-    )
-    divider_tex = rf"\noindent\hrulefill {label}\hrulefill\par"
-
-    lines: list[str] = []
-    divider_inserted = False
-    in_list = False
-
-    for entry in entries:
-        entry_dt = to_bound(entry["date"], is_end=False) if entry.get("date") else ""
-        if cutoff and not divider_inserted and entry_dt and entry_dt < cutoff:
-            if in_list:
-                lines.append(r"\end{itemize}")
-                in_list = False
-            lines.append(divider_tex)
-            divider_inserted = True
-
-        if not in_list:
-            lines.append(r"\begin{itemize}")
-            in_list = True
-
-        lines.append(
-            entry_to_latex_item(entry, include_contribution=include_contribution) + "\n"
-        )
-
-    if in_list:
-        lines.append(r"\end{itemize}")
-
-    return lines
-
-
 def build_latex(
     pub_dir: Path,
     include_contribution: bool = False,
@@ -170,6 +133,8 @@ def build_latex(
         "% Requires \\usepackage[hidelinks]{hyperref}",
     ]
 
+    sections.append(r"\section{Publications}")
+
     for filename in PUBLICATION_FILES:
         category = filename.removesuffix(".yaml")
         entries = load_category_entries(
@@ -178,14 +143,20 @@ def build_latex(
         if not entries:
             continue
 
+        rows = [
+            (
+                to_bound(e["date"], is_end=False) if e.get("date") else "",
+                entry_to_latex_item(e, include_contribution=include_contribution),
+            )
+            for e in entries
+        ]
         heading = CATEGORY_HEADINGS.get(
             category, escape_latex(category.replace("_", " ").title())
         )
         sections.extend(["", rf"\subsection*{{{heading}}}"])
         sections.extend(
-            render_entries_with_divider(
-                entries,
-                include_contribution=include_contribution,
+            render_items_with_divider(
+                rows,
                 divide_date=divide_date,
                 divide_text=divide_text,
             )

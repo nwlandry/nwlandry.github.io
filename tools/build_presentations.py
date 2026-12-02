@@ -4,15 +4,13 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from utilities import (
+    entry_in_date_range,
     escape_latex,
-    extract_year,
-    format_date,
-    human_date,
-    in_date_range,
-    normalize_date_str,
+    format_human_date,
+    load_yaml,
+    normalize_date,
+    render_items_with_divider,
     to_bound,
 )
 
@@ -31,13 +29,7 @@ def load_presentation_entries(
     start_date: str | None = None,
     end_date: str | None = None,
 ) -> list[dict[str, Any]]:
-    path = pres_dir / filename
-    if not path.exists():
-        return []
-
-    with path.open("r", encoding="utf-8") as f:
-        raw_data = yaml.safe_load(f) or []
-
+    raw_data = load_yaml(pres_dir / filename)
     if not isinstance(raw_data, list):
         return []
 
@@ -45,8 +37,8 @@ def load_presentation_entries(
     for item in raw_data:
         if not isinstance(item, dict):
             continue
-        norm_dt = normalize_date_str(item.get("date"))
-        if not in_date_range(norm_dt, start_date, end_date):
+        norm_dt = normalize_date(item.get("date"))
+        if not entry_in_date_range({"date": norm_dt}, start_date, end_date):
             continue
         entry = dict(item)
         entry["_norm_date"] = norm_dt
@@ -62,7 +54,7 @@ def load_presentation_entries(
 def format_presentation_item(entry: dict[str, Any], category: str) -> str:
     venue = escape_latex(entry.get("venue", ""))
     location = escape_latex(entry.get("location", ""))
-    date_tex = escape_latex(human_date(entry.get("_norm_date", "")))
+    date_tex = escape_latex(format_human_date(entry.get("_norm_date", "")))
 
     if category == "software_demos.yaml":
         software = escape_latex(entry.get("software", ""))
@@ -78,49 +70,6 @@ def format_presentation_item(entry: dict[str, Any], category: str) -> str:
     if heading_part:
         return rf"  \cvlistitem{{{heading_part}}}"
     return rf"  \cvlistitem{{{detail_str}}}"
-
-
-def render_entries_with_divider(
-    entries: list[dict[str, Any]],
-    category: str,
-    divide_date: str | None = None,
-    divide_text: str | None = None,
-) -> list[str]:
-    cutoff = to_bound(divide_date, is_end=False) if divide_date else None
-    label = (
-        divide_text
-        if divide_text is not None
-        else f"Prior to {escape_latex(divide_date)}"
-    )
-    divider_tex = rf"\noindent\hrulefill {label}\hrulefill\par"
-
-    lines: list[str] = []
-    divider_inserted = False
-    in_list = False
-
-    for entry in entries:
-        entry_dt = (
-            to_bound(entry["_norm_date"], is_end=False)
-            if entry.get("_norm_date")
-            else ""
-        )
-        if cutoff and not divider_inserted and entry_dt and entry_dt < cutoff:
-            if in_list:
-                lines.append(r"\end{itemize}")
-                in_list = False
-            lines.append(divider_tex)
-            divider_inserted = True
-
-        if not in_list:
-            lines.append(r"\begin{itemize}")
-            in_list = True
-
-        lines.append(format_presentation_item(entry, category) + "\n")
-
-    if in_list:
-        lines.append(r"\end{itemize}")
-
-    return lines
 
 
 def build_latex(
@@ -145,11 +94,17 @@ def build_latex(
         if not entries:
             continue
 
+        rows = [
+            (
+                to_bound(e["_norm_date"], is_end=False) if e.get("_norm_date") else "",
+                format_presentation_item(e, filename),
+            )
+            for e in entries
+        ]
         lines.extend(["", rf"\subsection{{{escape_latex(heading)}}}"])
         lines.extend(
-            render_entries_with_divider(
-                entries,
-                category=filename,
+            render_items_with_divider(
+                rows,
                 divide_date=divide_date,
                 divide_text=divide_text,
             )

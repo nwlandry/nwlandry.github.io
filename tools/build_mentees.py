@@ -4,15 +4,14 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from utilities import (
-    date_bounds,
+    entry_in_date_range,
     escape_latex,
     format_date_span,
     format_notes,
-    overlaps_range,
-    to_bound,
+    load_yaml,
+    render_items_with_divider,
+    span_bounds,
 )
 
 GROUP_HEADINGS = {
@@ -21,21 +20,6 @@ GROUP_HEADINGS = {
     "masters": "Master's Students",
     "undergrads": "Undergraduate Students",
     "rotations": "Rotation Students",
-}
-
-MONTH_NAMES = {
-    "01": "January",
-    "02": "February",
-    "03": "March",
-    "04": "April",
-    "05": "May",
-    "06": "June",
-    "07": "July",
-    "08": "August",
-    "09": "September",
-    "10": "October",
-    "11": "November",
-    "12": "December",
 }
 
 
@@ -53,49 +37,6 @@ def format_mentee_item(entry: dict[str, Any]) -> str:
     return rf"  \cvlistitem{{{line}}}"
 
 
-def render_entries_with_divider(
-    entries: list[dict[str, Any]],
-    divide_date: str | None = None,
-    divide_text: str | None = None,
-) -> list[str]:
-    cutoff = to_bound(divide_date, is_end=False) if divide_date else None
-    label = (
-        divide_text
-        if divide_text is not None
-        else f"Prior to {escape_latex(divide_date)}"
-    )
-    divider_tex = rf"\noindent\hrulefill {label}\hrulefill\par"
-
-    lines: list[str] = []
-    divider_inserted = False
-    in_list = False
-
-    for entry in entries:
-        entry_dt = date_bounds(entry)[0]
-        if (
-            cutoff
-            and not divider_inserted
-            and entry_dt != "0000-01-01"
-            and entry_dt < cutoff
-        ):
-            if in_list:
-                lines.append(r"\end{itemize}")
-                in_list = False
-            lines.append(divider_tex)
-            divider_inserted = True
-
-        if not in_list:
-            lines.append(r"\begin{itemize}")
-            in_list = True
-
-        lines.append(format_mentee_item(entry) + "\n")
-
-    if in_list:
-        lines.append(r"\end{itemize}")
-
-    return lines
-
-
 def build_latex(
     input_path: Path,
     start_date: str | None = None,
@@ -103,10 +44,10 @@ def build_latex(
     divide_date: str | None = None,
     divide_text: str | None = None,
 ) -> str:
-    with input_path.open("r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
+    raw = load_yaml(input_path)
+    data = raw if isinstance(raw, dict) else {}
 
-    if not isinstance(data, dict):
+    if not data:
         return ""
 
     lines: list[str] = [
@@ -120,18 +61,26 @@ def build_latex(
         filtered = [
             e
             for e in raw_entries
-            if isinstance(e, dict)
-            and overlaps_range(e, start_date=start_date, end_date=end_date)
+            if isinstance(e, dict) and entry_in_date_range(e, start_date=start_date, end_date=end_date)
         ]
         if not filtered:
             continue
 
-        filtered.sort(key=lambda e: date_bounds(e)[0], reverse=True)
+        filtered.sort(
+            key=lambda e: span_bounds(e.get("start_date"), e.get("end_date"))[0],
+            reverse=True,
+        )
+        rows = [
+            (span_bounds(e.get("start_date"), e.get("end_date"))[0], format_mentee_item(e))
+            for e in filtered
+        ]
         heading = GROUP_HEADINGS.get(group_key, group_key.replace("_", " ").title())
         lines.extend(["", rf"\subsection{{{escape_latex(heading)}}}"])
         lines.extend(
-            render_entries_with_divider(
-                filtered, divide_date=divide_date, divide_text=divide_text
+            render_items_with_divider(
+                rows,
+                divide_date=divide_date,
+                divide_text=divide_text,
             )
         )
 
