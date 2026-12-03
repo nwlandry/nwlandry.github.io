@@ -9,5 +9,5 @@ python build_teaching.py --divide-date="2024-08-10" --divide-text="\preuva" --ou
 python build_service.py --divide-date="2024-08-10" --divide-text="\preuva" --output="../tex/service.tex"
 
 cd ../tex
-pdflatex cv.tex
+pdflatex cv_3rd_year_review.tex
 cd ../src
