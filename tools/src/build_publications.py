@@ -14,7 +14,7 @@ from utilities import (
     to_bound,
 )
 
-CONTRIBUTION_SYMBOLS = {"trainee": "*", "equal": r"$\dagger$"}
+CONTRIBUTION_SYMBOLS = {"trainee": "$*$", "equal": r"$\dagger$"}
 
 PUBLICATION_FILES = [
     "articles.yaml",
