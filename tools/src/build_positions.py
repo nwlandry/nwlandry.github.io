@@ -10,42 +10,63 @@ from utilities import (
     format_date_span,
     format_notes,
     load_yaml,
-    render_items_with_divider,
     span_bounds,
+    to_bound,
 )
 
 SECTION_TITLES: dict[str, str] = {
-    "academic": "Academic Positions",
-    "industry": "Industry Positions",
+    "academic": "Academic",
+    "industry": "Industry",
 }
 
 
-def _format_position(entry: dict[str, Any], open_end: str = "Present") -> str:
-    title = escape_latex(entry.get("title", ""))
-    role = escape_latex(entry.get("role", ""))
+def _format_cventry(entry: dict[str, Any], open_end: str = "") -> str:
+    if entry.get("period"):
+        span = escape_latex(str(entry["period"]).strip())
+    elif entry.get("date_label"):
+        span = escape_latex(str(entry["date_label"]).strip())
+    else:
+        # format_date_span already calls escape_latex on formatted dates and open_end
+        span = format_date_span(entry, open_end=open_end)
+
+    title = escape_latex(entry.get("title") or entry.get("role") or "")
     institution = escape_latex(entry.get("institution", ""))
     location = escape_latex(entry.get("location", ""))
-    span = escape_latex(format_date_span(entry, open_end=open_end))
-
-    if title and role and role != title:
-        heading_title = rf"\textbf{{{title}}} ({role})"
-    else:
-        primary = title or role
-        heading_title = rf"\textbf{{{primary}}}" if primary else ""
-
-    meta_parts = [p for p in (institution, location, span) if p]
-    meta_line = ", ".join(meta_parts)
-
-    if heading_title and meta_line:
-        body = f"{heading_title}\\\\{meta_line}"
-    else:
-        body = heading_title or meta_line
 
     notes = format_notes(entry.get("notes"))
-    if notes:
-        body += r"\\" + r"\textit{" + r"\\".join(notes) + "}"
+    extra_arg = r"\\".join(notes) if notes else ""
 
-    return rf"  \cvlistitem{{{body}}}"
+    return (
+        rf"\cventry{{{span}}}{{{title}}}" "\n"
+        rf"{{{institution}}}{{{location}}}{{{extra_arg}}}\\"
+    )
+
+
+def _render_cventries_with_divider(
+    rows: list[tuple[str, str]],
+    divide_date: str | None = None,
+    divide_text: str | None = None,
+) -> list[str]:
+    if not rows:
+        return []
+
+    if not divide_date:
+        return [tex for _, tex in rows]
+
+    cutoff = to_bound(divide_date, is_end=False)
+    label = divide_text if divide_text is not None else f"Prior to {escape_latex(divide_date)}"
+    divider_tex = rf"\noindent\hrulefill \ {label} \ \hrulefill\par"
+
+    out: list[str] = []
+    inserted = False
+    for sort_key, tex in rows:
+        if not inserted and sort_key and sort_key != "0000-01-01" and sort_key < cutoff:
+            out.append("")
+            out.append(divider_tex)
+            out.append("")
+            inserted = True
+        out.append(tex)
+    return out
 
 
 def _build_subsection(
@@ -55,7 +76,7 @@ def _build_subsection(
     end_date: str | None = None,
     divide_date: str | None = None,
     divide_text: str | None = None,
-    open_end: str = "Present",
+    open_end: str = "",
 ) -> list[str]:
     matched = [
         e for e in entries
@@ -71,14 +92,14 @@ def _build_subsection(
     rows = [
         (
             span_bounds(e.get("start_date"), e.get("end_date"))[0],
-            _format_position(e, open_end=open_end),
+            _format_cventry(e, open_end=open_end),
         )
         for e in matched
     ]
 
     out = ["", rf"\subsection{{{escape_latex(heading)}}}"]
     out.extend(
-        render_items_with_divider(
+        _render_cventries_with_divider(
             rows,
             divide_date=divide_date,
             divide_text=divide_text,
@@ -93,7 +114,7 @@ def build_latex(
     end_date: str | None = None,
     divide_date: str | None = None,
     divide_text: str | None = None,
-    open_end: str = "Present",
+    open_end: str = "",
 ) -> str:
     data = load_yaml(input_path)
     if not isinstance(data, dict):
@@ -163,7 +184,7 @@ def main() -> None:
     parser.add_argument(
         "--open-end",
         default="",
-        help="Label for open-ended positions (default: '').",
+        help="Trailing label after '--' for open-ended positions (default: '' -> 'Month YYYY--').",
     )
     args = parser.parse_args()
 

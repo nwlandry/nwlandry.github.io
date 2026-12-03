@@ -9,5 +9,5 @@ python build_teaching.py --output="../tex/teaching.tex"
 python build_service.py --output="../tex/service.tex"
 
 cd ../tex
-pdflatex cv.tex
+pdflatex -output-directory=../../assets/docs cv.tex
 cd ../src

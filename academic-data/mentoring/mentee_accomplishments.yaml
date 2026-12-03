@@ -9,6 +9,16 @@ awards:
     institution: Northeastern University
     date: 2026-04-10
 
+  - mentee: Katerina Tang
+    title: Best Oral Presentation
+    event: NetSci
+    date: 2026-06-05
+
+  - mentee: Charlotte Greene
+    title: Society of Fellows Fellowship at University of Virginia
+    start_date: 2025-08-26
+    end_date: 2026-04-28
+
   - mentee: Charlotte Greene
     title: EXPAND NRT Fellowship
     start_date: 2025-08-26
@@ -18,11 +28,6 @@ awards:
     title: EXPAND NRT Fellowship
     start_date: 2025-08-26
     end_date: 2026-04-28
-
-  - mentee: Katerina Tang
-    title: Best Oral Presentation
-    event: NetSci
-    date: 2026-06-05
 
 presentations:
 - mentee: Daniel Kaiser
@@ -101,3 +106,31 @@ presentations:
   format: poster
   location: Tremont, TN
   date: 2025-10
+
+- mentee: Charlotte Greene
+  title: An Ode to Fooling Around. How the greatest scientific discoveries were made on accident.
+  event: Mountain Lake Biological Station Seminar Series
+  format: oral
+  location: Blacksburg, VA
+  date: 2025-07
+
+- mentee: Charlotte Greene
+  title: Multilevel selection in the margins. Teaching multilevel selection in undergrad biology.
+  event: Evolution
+  format: oral
+  location: Athens, GA
+  date: 2025-06
+
+- mentee: Charlotte Greene
+  title: Controversial no more! Teaching multilevel selection in undergrad biology.
+  event: Animal Behavior Society
+  format: poster
+  location: Baltimore, MD
+  date: 2025-06
+
+- mentee: Charlotte Greene
+  title: Effects of group male age on group level aggression and the competitive environment
+  event: American Society of Naturalists
+  format: poster
+  location: Pacific Grove, CA
+  date: 2025-01
