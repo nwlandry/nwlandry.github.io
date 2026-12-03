@@ -14,6 +14,8 @@ from utilities import (
     to_bound,
 )
 
+CONTRIBUTION_SYMBOLS = {"trainee": "*", "equal": r"$\dagger$"}
+
 PUBLICATION_FILES = [
     "articles.yaml",
     "chapters.yaml",
@@ -59,7 +61,6 @@ def load_category_entries(
 def format_authors_latex(
     authors: list[Any], highlight_name: str = "Nicholas W. Landry"
 ) -> str:
-    contribution_symbols = {"trainee": "*", "equal": r"$\dagger$"}
     formatted: list[str] = []
     for author in authors:
         name = author["name"] if isinstance(author, dict) else str(author)
@@ -69,10 +70,10 @@ def format_authors_latex(
         if isinstance(author, dict):
             roles = author.get("roles")
             if roles == "trainee" or (isinstance(roles, list) and "trainee" in roles):
-                escaped += contribution_symbols["trainee"]
+                escaped += CONTRIBUTION_SYMBOLS["trainee"]
             notes = author.get("notes")
             if notes == "equal" or (isinstance(notes, list) and "equal" in notes):
-                escaped += contribution_symbols["equal"]
+                escaped += CONTRIBUTION_SYMBOLS["equal"]
         formatted.append(escaped)
 
     if len(formatted) <= 1:
@@ -134,6 +135,10 @@ def build_latex(
     ]
 
     sections.append(r"\section{Publications}")
+
+    sections.append(
+        rf"\textit{{{CONTRIBUTION_SYMBOLS['trainee']} denotes trainee\\{CONTRIBUTION_SYMBOLS['equal']} denotes equal contribution}}"
+    )
 
     for filename in PUBLICATION_FILES:
         category = filename.removesuffix(".yaml")

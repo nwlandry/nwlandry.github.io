@@ -18,7 +18,13 @@ from utilities import (
 SECTIONS = [
     ("courses.yaml", "Courses Taught", ("role", "institution", "location"), "", False),
     ("guest_lectures.yaml", "Guest Lectures", ("institution",), "", True),
-    ("professional_development.yaml", "Teaching Professional Development", ("program", "institution", "location"), "", False),
+    (
+        "professional_development.yaml",
+        "Teaching Professional Development",
+        ("program", "institution", "location"),
+        "",
+        False,
+    ),
 ]
 
 
@@ -39,8 +45,10 @@ def _sub_row(
 ) -> tuple[str, str] | None:
     if "terms" in sub:
         terms = [
-            t for t in (sub.get("terms") or [])
-            if not (start_date or end_date) or bounds_overlap(*span_bounds(None, None, t), start_date, end_date)
+            t
+            for t in (sub.get("terms") or [])
+            if not (start_date or end_date)
+            or bounds_overlap(*span_bounds(None, None, t), start_date, end_date)
         ]
         if not terms:
             return None
@@ -95,21 +103,29 @@ def build_section(
         parts: list[str] = []
         if block.get("code") or block.get("title"):
             parts.append(_code_title(block.get("code"), block.get("title")))
-        parts.extend(escape_latex(block.get(k, "")) for k in header_fields if block.get(k))
+        parts.extend(
+            escape_latex(block.get(k, "")) for k in header_fields if block.get(k)
+        )
         if span:
             parts.append(span)
         header = ", ".join(p for p in parts if p)
 
         subs = [
-            r for sub in (block.get("items") or [])
-            if isinstance(sub, dict) and (r := _sub_row(sub, quote_title, start_date, end_date, include_reqs))
+            r
+            for sub in (block.get("items") or [])
+            if isinstance(sub, dict)
+            and (r := _sub_row(sub, quote_title, start_date, end_date, include_reqs))
         ]
         has_dates = lo != "0000-01-01" or hi != "0000-01-01"
-        if not subs and (not has_dates or not bounds_overlap(lo, hi, start_date, end_date)):
+        if not subs and (
+            not has_dates or not bounds_overlap(lo, hi, start_date, end_date)
+        ):
             continue
 
         subs.sort(key=lambda x: x[0], reverse=True)
-        body = header + (r"\\" + r"\textit{" + r"\\".join(x[1] for x in subs) + "}" if subs else "")
+        body = header + (
+            r"\\" + r"\textit{" + r"\\".join(x[1] for x in subs) + "}" if subs else ""
+        )
         rows.append((subs[0][0] if subs else lo, rf"  \cvlistitem{{{body}}}"))
 
     if not rows:
@@ -132,16 +148,29 @@ def build_latex(
     for filename, heading, header_fields, open_end, quote_title in SECTIONS:
         lines.extend(
             build_section(
-                teaching_dir, filename, heading, header_fields, open_end, quote_title,
-                start_date, end_date, divide_date, divide_text, include_requirements,
+                teaching_dir,
+                filename,
+                heading,
+                header_fields,
+                open_end,
+                quote_title,
+                start_date,
+                end_date,
+                divide_date,
+                divide_text,
+                include_requirements,
             )
         )
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate LaTeX teaching section from YAML files.")
-    parser.add_argument("--teaching-dir", type=Path, default=Path("../../academic-data/teaching"))
+    parser = argparse.ArgumentParser(
+        description="Generate LaTeX teaching section from YAML files."
+    )
+    parser.add_argument(
+        "--teaching-dir", type=Path, default=Path("../../academic-data/teaching")
+    )
     parser.add_argument("--output", type=Path, default=Path("teaching.tex"))
     parser.add_argument("--start-date", default=None)
     parser.add_argument("--end-date", default=None)
@@ -151,8 +180,12 @@ def main() -> None:
     args = parser.parse_args()
 
     tex = build_latex(
-        args.teaching_dir, args.start_date, args.end_date,
-        args.divide_date, args.divide_text, args.include_requirements,
+        args.teaching_dir,
+        args.start_date,
+        args.end_date,
+        args.divide_date,
+        args.divide_text,
+        args.include_requirements,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(tex, encoding="utf-8")

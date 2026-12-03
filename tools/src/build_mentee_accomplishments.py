@@ -115,7 +115,9 @@ def build_latex(
         )
 
     if presentations:
-        pres_rows = [(entry_sort_key(p), format_presentation_item(p)) for p in presentations]
+        pres_rows = [
+            (entry_sort_key(p), format_presentation_item(p)) for p in presentations
+        ]
         lines.extend(["", r"\subsection{Mentee Presentations}"])
         lines.extend(
             render_items_with_divider(

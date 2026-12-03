@@ -81,7 +81,8 @@ def build_latex(
         return ""
 
     matched = [
-        e for e in entries
+        e
+        for e in entries
         if entry_in_date_range(e, start_date=start_date, end_date=end_date)
     ]
     if not matched:

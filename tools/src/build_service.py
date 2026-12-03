@@ -39,7 +39,11 @@ def _entry_bounds_and_label(entry: dict[str, Any]) -> tuple[str, str, str]:
 
     if entry.get("date") is not None:
         lo, hi = span_bounds(None, None, entry.get("date"))
-        return lo, hi, escape_latex(format_human_date(normalize_date(entry.get("date"))))
+        return (
+            lo,
+            hi,
+            escape_latex(format_human_date(normalize_date(entry.get("date")))),
+        )
 
     lo, hi = span_bounds(entry.get("start_date"), entry.get("end_date"))
     return lo, hi, format_date_span(entry)
@@ -121,7 +125,11 @@ def _build_entries_section(
 def _normalize_review_item(category: str, raw_item: Any) -> dict[str, Any] | None:
     if isinstance(raw_item, str):
         venue = raw_item.strip()
-        return {"category": category, "venue": venue, "norm_date": "", "lo": "", "hi": ""} if venue else None
+        return (
+            {"category": category, "venue": venue, "norm_date": "", "lo": "", "hi": ""}
+            if venue
+            else None
+        )
 
     if not isinstance(raw_item, dict):
         return None
@@ -132,7 +140,9 @@ def _normalize_review_item(category: str, raw_item: Any) -> dict[str, Any] | Non
     if not venue:
         return None
 
-    norm_dt = normalize_date(raw_item.get("date")) if raw_item.get("date") is not None else ""
+    norm_dt = (
+        normalize_date(raw_item.get("date")) if raw_item.get("date") is not None else ""
+    )
     lo, hi = span_bounds(None, None, norm_dt) if norm_dt else ("", "")
     return {
         "category": category,
@@ -153,7 +163,9 @@ def _format_year_review_row(
     for cat, items in cat_items.items():
         if not items:
             continue
-        label = escape_latex(REVIEW_CATEGORY_LABELS.get(cat, cat.replace("_", " ").title()))
+        label = escape_latex(
+            REVIEW_CATEGORY_LABELS.get(cat, cat.replace("_", " ").title())
+        )
         venue_counts = Counter(it["venue"] for it in items)
         venue_strs = [
             f"{escape_latex(v)} ({c})" if c > 1 else escape_latex(v)

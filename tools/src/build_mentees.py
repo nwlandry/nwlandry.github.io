@@ -61,7 +61,8 @@ def build_latex(
         filtered = [
             e
             for e in raw_entries
-            if isinstance(e, dict) and entry_in_date_range(e, start_date=start_date, end_date=end_date)
+            if isinstance(e, dict)
+            and entry_in_date_range(e, start_date=start_date, end_date=end_date)
         ]
         if not filtered:
             continue
@@ -71,7 +72,10 @@ def build_latex(
             reverse=True,
         )
         rows = [
-            (span_bounds(e.get("start_date"), e.get("end_date"))[0], format_mentee_item(e))
+            (
+                span_bounds(e.get("start_date"), e.get("end_date"))[0],
+                format_mentee_item(e),
+            )
             for e in filtered
         ]
         heading = GROUP_HEADINGS.get(group_key, group_key.replace("_", " ").title())

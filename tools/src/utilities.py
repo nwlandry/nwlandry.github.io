@@ -73,7 +73,9 @@ def normalize_date(value: Any, is_end: bool = False) -> str:
     if not s or s.lower() == "present":
         return ""
 
-    season_match = re.match(r"^(spring|summer|fall|autumn|winter)\s+(\d{4})$", s, re.IGNORECASE)
+    season_match = re.match(
+        r"^(spring|summer|fall|autumn|winter)\s+(\d{4})$", s, re.IGNORECASE
+    )
     if season_match:
         start_m, end_m = SEASON_MONTH_BOUNDS[season_match.group(1).lower()]
         month = end_m if is_end else start_m
@@ -111,8 +113,14 @@ def extract_year(date_val: Any) -> str:
 
 def format_human_date(date_val: Any) -> str:
     """Format a date value/string for human-readable LaTeX display."""
-    raw = "" if date_val is None else (
-        date_val.strftime("%Y-%m-%d") if isinstance(date_val, (date, datetime)) else str(date_val).strip()
+    raw = (
+        ""
+        if date_val is None
+        else (
+            date_val.strftime("%Y-%m-%d")
+            if isinstance(date_val, (date, datetime))
+            else str(date_val).strip()
+        )
     )
     if not raw or raw.lower() == "present":
         return ""
@@ -132,18 +140,32 @@ def format_human_date(date_val: Any) -> str:
     return raw
 
 
-def span_bounds(start_val: Any, end_val: Any = None, single_val: Any = None) -> tuple[str, str]:
+def span_bounds(
+    start_val: Any, end_val: Any = None, single_val: Any = None
+) -> tuple[str, str]:
     """Return (earliest_yyyy_mm_dd, latest_yyyy_mm_dd) for sorting and range checks."""
     if single_val is not None and start_val is None and end_val is None:
         lo = to_bound(single_val, is_end=False)
         hi = to_bound(single_val, is_end=True)
         return (lo or "0000-01-01"), (hi or "0000-01-01")
 
-    s_raw = "" if start_val is None else (
-        start_val.strftime("%Y-%m-%d") if isinstance(start_val, (date, datetime)) else str(start_val).strip()
+    s_raw = (
+        ""
+        if start_val is None
+        else (
+            start_val.strftime("%Y-%m-%d")
+            if isinstance(start_val, (date, datetime))
+            else str(start_val).strip()
+        )
     )
-    e_raw = "" if end_val is None else (
-        end_val.strftime("%Y-%m-%d") if isinstance(end_val, (date, datetime)) else str(end_val).strip()
+    e_raw = (
+        ""
+        if end_val is None
+        else (
+            end_val.strftime("%Y-%m-%d")
+            if isinstance(end_val, (date, datetime))
+            else str(end_val).strip()
+        )
     )
 
     range_match = re.match(r"^(\d{4})\s*[-–]\s*(\d{4})$", s_raw)
@@ -197,21 +219,31 @@ def entry_in_date_range(
         and entry.get("start_date") is None
         and entry.get("end_date") is None
     ):
-        return in_date_range(entry.get("date"), start_date=start_date, end_date=end_date)
+        return in_date_range(
+            entry.get("date"), start_date=start_date, end_date=end_date
+        )
     lo, hi = span_bounds(entry.get("start_date"), entry.get("end_date"))
     return bounds_overlap(lo, hi, start_date=start_date, end_date=end_date)
 
 
 def format_date_span(entry: dict[str, Any], open_end: str = "") -> str:
-    start_raw = "" if entry.get("start_date") is None else (
-        entry["start_date"].strftime("%Y-%m-%d")
-        if isinstance(entry["start_date"], (date, datetime))
-        else str(entry["start_date"]).strip()
+    start_raw = (
+        ""
+        if entry.get("start_date") is None
+        else (
+            entry["start_date"].strftime("%Y-%m-%d")
+            if isinstance(entry["start_date"], (date, datetime))
+            else str(entry["start_date"]).strip()
+        )
     )
-    end_raw = "" if entry.get("end_date") is None else (
-        entry["end_date"].strftime("%Y-%m-%d")
-        if isinstance(entry["end_date"], (date, datetime))
-        else str(entry["end_date"]).strip()
+    end_raw = (
+        ""
+        if entry.get("end_date") is None
+        else (
+            entry["end_date"].strftime("%Y-%m-%d")
+            if isinstance(entry["end_date"], (date, datetime))
+            else str(entry["end_date"]).strip()
+        )
     )
 
     start_tex = escape_latex(format_human_date(start_raw)) if start_raw else ""
@@ -252,7 +284,11 @@ def render_items_with_divider(
 ) -> list[str]:
     """Render (sort_date_yyyy_mm_dd, latex_item_str) tuples with optional date divider."""
     cutoff = to_bound(divide_date, is_end=False) if divide_date else None
-    label = divide_text if divide_text is not None else f"Prior to {escape_latex(divide_date)}"
+    label = (
+        divide_text
+        if divide_text is not None
+        else f"Prior to {escape_latex(divide_date)}"
+    )
     divider_tex = rf"\noindent\hrulefill \ {label} \ \hrulefill\par"
 
     lines: list[str] = []
@@ -260,7 +296,13 @@ def render_items_with_divider(
     in_list = False
 
     for entry_dt, item_tex in items:
-        if cutoff and not divider_inserted and entry_dt and entry_dt != "0000-01-01" and entry_dt < cutoff:
+        if (
+            cutoff
+            and not divider_inserted
+            and entry_dt
+            and entry_dt != "0000-01-01"
+            and entry_dt < cutoff
+        ):
             if in_list:
                 lines.append(r"\end{itemize}")
                 in_list = False
@@ -282,5 +324,6 @@ def render_items_with_divider(
 def date_sort_key(entry: dict[str, Any]) -> str:
     raw = normalize_date(entry.get("date") or entry.get("start_date") or "")
     return f"{raw}-12-31"[:10] if raw else ""
+
 
 # If you want to keep backward-compatible aliases in `utilities.py` while updating your `build_*.py` scripts, you can keep `format_date = normalize_date`, `human_date = format_human_date`, and `date_bounds = lambda e: span_bounds(e.get("start_date"), e.get("end_date"))` at the bottom so nothing breaks during a gradual refactor[cite: 22].

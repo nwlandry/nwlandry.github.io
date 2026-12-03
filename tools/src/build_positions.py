@@ -37,7 +37,8 @@ def _format_cventry(entry: dict[str, Any], open_end: str = "") -> str:
     extra_arg = r"\\".join(notes) if notes else ""
 
     return (
-        rf"\cventry{{{span}}}{{{title}}}" "\n"
+        rf"\cventry{{{span}}}{{{title}}}"
+        "\n"
         rf"{{{institution}}}{{{location}}}{{{extra_arg}}}\\"
     )
 
@@ -54,7 +55,11 @@ def _render_cventries_with_divider(
         return [tex for _, tex in rows]
 
     cutoff = to_bound(divide_date, is_end=False)
-    label = divide_text if divide_text is not None else f"Prior to {escape_latex(divide_date)}"
+    label = (
+        divide_text
+        if divide_text is not None
+        else f"Prior to {escape_latex(divide_date)}"
+    )
     divider_tex = rf"\noindent\hrulefill \ {label} \ \hrulefill\par"
 
     out: list[str] = []
@@ -79,8 +84,10 @@ def _build_subsection(
     open_end: str = "",
 ) -> list[str]:
     matched = [
-        e for e in entries
-        if isinstance(e, dict) and entry_in_date_range(e, start_date=start_date, end_date=end_date)
+        e
+        for e in entries
+        if isinstance(e, dict)
+        and entry_in_date_range(e, start_date=start_date, end_date=end_date)
     ]
     if not matched:
         return []
