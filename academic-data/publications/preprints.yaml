@@ -35,7 +35,7 @@ landry_sampling_2027:
     roles: trainee
   - name: Philip S. Chodrow
   id: In Preparation for submission to the Journal of Complex Networks
-  date: 2027
+  date: 2026-12-31
   contribution: Conceived of the project and led the conception, design, analysis, and writing.
 
 kumar_finding_2026:
@@ -49,7 +49,7 @@ kumar_finding_2026:
     - name: Nicholas W. Landry
       roles: senior
   date: 2026-09-17
-  id: 'arXiv:2609.19549'
+  id: 'arXiv:2609.19549, Accepted at the International AAAI Conference on Web and Social Media'
   preprint: https://arxiv.org/abs/2609.19549
   code: https://github.com/sagarkumar16/bsky_common_ground
   contribution: Supervised all design, analysis, and writing of this project.

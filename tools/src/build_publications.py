@@ -30,7 +30,7 @@ CATEGORY_HEADINGS = {
     "chapters": "Book Chapters",
     "conference_proceedings": "Conference Proceedings",
     "other": "Other Publications",
-    "preprints": "Preprints \\& Working Papers",
+    "preprints": "Preprints \\& In Preparation Manuscripts",
     "theses": "Theses",
 }
 
