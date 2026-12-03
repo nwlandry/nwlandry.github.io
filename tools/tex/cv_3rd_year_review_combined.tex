@@ -1,0 +1,647 @@
+\DocumentMetadata{
+  lang = en,
+  pdfstandard = a-2a,
+  pdfstandard = ua-1,
+  pdfversion = 1.7,
+  testphase = {phase-II},
+}
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc} \usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{etaremune} \usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{ifthen}
+
+\definecolor{goodblue}{RGB}{0, 91, 187}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=goodblue,
+    linkcolor=black,
+    pdftitle={Curriculum Vitae - Nicholas W. Landry},
+    pdfauthor={Nicholas W. Landry},
+    pdfsubject={Academic CV},
+    pdflang={en},
+    pdfdisplaydoctitle=true, 
+}
+
+\usepackage{blindtext}
+\usepackage[a-2u]{pdfx}
+
+\newcommand{\preuva}{\textit{\small Prior to Initial Appointment (Pre-UVA, Through July 2024)}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\large}{}{0em}{}
+\titlespacing{\subsection}{0pt}{2pt}{2pt}
+
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=*}
+
+\renewcommand{\labelitemi}{{\color{goodblue}\scalebox{1.25}{$\circ$}}}
+
+
+
+\newcommand{\cventry}[5]{
+  \textbf{#2} \hfill \textbf{#4}\\
+  #3 \hfill \textit{#1}
+  \ifthenelse{\equal{#5}{}}{\\[-0.2in]}{\\\textit{#5}}
+}
+
+\newcommand{\cvlistitem}[1]{
+  \item #1
+} 
+
+
+\begin{document}
+
+\begin{center}
+{\Huge\color{goodblue} \textbf{Nicholas W. Landry}}\\[0.1in]
+\faEnvelope[regular]  \href{mailto:nicholas.landry@virginia.edu}{nicholas.landry@virginia.edu} 
+\hspace{0.2cm}
+{\color{goodblue}\scalebox{1.25}{$\circ$}}
+\hspace{0.2cm}
+\faGlobe[solid]  \href{https://nwlandry.com}{nwlandry.com}
+\hspace{0.2cm}
+{\color{goodblue}\scalebox{1.25}{$\circ$}}
+\hspace{0.2cm}
+\faGithub[regular]  \href{https://github.com/nwlandry}{github.com/nwlandry}
+\end{center}
+
+\section{Education}
+
+\cventry{2017--2022}{PhD in Applied Mathematics}
+{University of Colorado Boulder}{Boulder, CO}{Advisor: Juan G. Restrepo \\
+Dissertation: ``Contagion on Complex Systems: Structure and Dynamics''}
+
+\vspace{6pt}
+
+\cventry{2017--2020}{MS in Applied Mathematics}
+{University of Colorado Boulder}{Boulder, CO}{}
+
+\vspace{6pt}
+
+\cventry{2010--2014}{BS in Mechanical Engineering}
+{University of New Hampshire}{Durham, NH}{University Honors, Summa Cum Laude}
+
+\section{Positions}
+
+\subsection{Academic}
+\cventry{August 2024--}{Assistant Professor of Biology}
+{University of Virginia}{Charlottesville, VA}{}
+
+\cventry{January 2025--}{Assistant Professor of Data Science (by Courtesy)}
+{University of Virginia}{Charlottesville, VA}{}
+
+\cventry{August 2024--}{External Faculty}
+{Vermont Complex Systems Institute, University of Vermont}{Burlington, VT}{}
+
+\cventry{2022--August 2024}{TGIR Postdoctoral Research Fellow}
+{University of Vermont}{Burlington, VT}{}
+
+\subsection{Industry}
+
+\cventry{Summer 2021}{PhD Intern in the Data Sciences and Analytics Group}{Pacific Northwest National Laboratory}{Seattle, WA}{}
+
+\cventry{2014--2017}{Product Engineer}{Turbocam International}{Barrington, NH}{}
+
+\section{Funding}
+\begin{itemize}
+  \cvlistitem{NSF, \textbf{PI}, \$591,401, June 1, 2027--May 31, 2032: ``CAREER: Revisiting the foundations of complex contagion''\\\textit{Pending}}
+
+  \cvlistitem{\href{https://research.as.virginia.edu/seed-funding}{UVA A\&S SPARC Grant}, \textbf{PI}, \$49,322, July 1, 2026--June 30, 2027: ``Understanding information diffusion on social media through the lens of ideological groups''}
+
+  \cvlistitem{\href{https://www.orau.org/partnerships/grant-programs/powe/index.html}{Ralph E. Powe Junior Faculty Enhancement Award}, \textbf{PI}, \$11,772, July 1, 2026--June 30, 2027: ``Investigating how groups shape the diffusion of content on social media platforms''}
+
+  \cvlistitem{\href{https://rc.virginia.edu/services/data-analytics-center/data-analytics-resource-awards}{UVA DAC Small Data Analytics Resource Award}, \textbf{PI}, May 19, 2025--November 24, 2025: ``Analyzing large-scale social networks through the Bluesky social media platform''}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{\href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=2309867}{NSF Award 2309867}, \textbf{Co-writer}, \$47,838, June 15, 2023--May 31, 2024: ``Conference: Contagion on Complex Social Systems 2023''\\\textit{PI: Jean-Gabriel Young, University of Vermont}}
+
+  \cvlistitem{\href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=2224051}{NSF Award 2224051}, \textbf{Co-writer}, \$34,770, June 15, 2022--May 31, 2023: ``Conference: Computational Approaches for Contagion on Complex Social Systems''\\\textit{PI: Juan G. Restrepo, University of Colorado Boulder}}
+
+  \cvlistitem{\href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=2121905}{NSF Award 2121905}, \textbf{Co-writer}, \$80,193, September 1, 2021--August 31, 2022: ``HNDS-I: Developing a software library for the analysis and visualization of spreading processes on social hypergraphs''\\\textit{PI: Juan G. Restrepo, University of Colorado Boulder}}
+
+\end{itemize}
+ 
+\section{Publications}
+
+\subsection*{Refereed Journal Articles}
+\begin{itemize}
+  \cvlistitem{Abhay Gupta*, Jessica Taggart, and \textbf{Nicholas W. Landry}, ``NotD: The network of the day'', \textit{Connections} (2026). \\DOI: \href{https://doi.org/10.2478/connections-2026-0005}{10.2478/connections-2026-0005}\\\emph{Contribution: Conceived the project and led design, writing, and editing.}}
+
+  \cvlistitem{Alyssa Smith*, Ilya Amburg, Sagar Kumar*, Brooke Foucault Welles, and \textbf{Nicholas W. Landry}, ``A Blue Start: A large-scale pairwise and higher-order social network dataset'', \textit{Scientific Data} (2026). \\DOI: \href{https://doi.org/10.1038/s41597-026-06920-1}{10.1038/s41597-026-06920-1}\\\emph{Contribution: Conceived the project and led data collection, analysis, and writing.}}
+
+  \cvlistitem{Martín Coll, Cliff A. Joslyn, \textbf{Nicholas W. Landry}, Quintino Francesco Lotito, Audun Myers, Joshua Pickard, Brenda Praggastis, and Przemysław Szufel, ``HIF: The hypergraph interchange format for higher-order networks'', \textit{Network Science} (2025). \\DOI: \href{https://doi.org/10.1017/nws.2025.10018}{10.1017/nws.2025.10018}\\\emph{Contribution: Led project administration and supervision, and contributed to conceptualization, software development, and writing the manuscript.}}
+
+  \cvlistitem{Laurent Hébert-Dufresne, Matthew M. Kling, Samuel F. Rosenblatt, Stephanie N. Miller, P. Alexander Burnham, \textbf{Nicholas W. Landry}, Nicholas J. Gotelli, and Brian J. McGill, ``Stochastic diffusion with approximate master equations with mean-field limits'', \textit{Royal Society Open Science} (2025). \\DOI: \href{https://doi.org/10.1098/rsos.250726}{10.1098/rsos.250726}\\\emph{Contribution: Brought computer code to publication quality, wrote detailed installation/usage documentation, and edited the manuscript.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, Jean-Gabriel Young, and Nicole Eikmeier, ``Correction to: The simpliciality of higher-order networks'', \textit{EPJ Data Science} (2025). \\DOI: \href{https://doi.org/10.1140/epjds/s13688-025-00557-7}{10.1140/epjds/s13688-025-00557-7}\\\emph{Contribution: Led all re-analysis and writing.}}
+
+  \cvlistitem{Laurent Hébert-Dufresne, \textbf{Nicholas W. Landry}, Juniper Lovato, Jonathan St-Onge, Jean-Gabriel Young, Marie-Ève Couture-Ménard, Stéphane Bernatchez, Catherine Choquette, and Alan A. Cohen, ``Governance as a complex, networked, democratic, satisfiability problem'', \textit{npj Complexity} (2025). \\DOI: \href{https://doi.org/10.1038/s44260-025-00041-3}{10.1038/s44260-025-00041-3}\\\emph{Contribution: Assisted with model formulation and manuscript writing, and led code development.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, Will Thompson, Laurent Hébert-Dufresne, and Jean-Gabriel Young, ``Reconstructing networks from simple and complex contagions'', \textit{Physical Review E} (2024). \\DOI: \href{https://doi.org/10.1103/PhysRevE.110.L042301}{10.1103/PhysRevE.110.L042301}\\\emph{Contribution: Led all analysis, writing, visualization, and conception.}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{\textbf{Nicholas W. Landry}, Jean-Gabriel Young, and Nicole Eikmeier, ``The simpliciality of higher-order networks'', \textit{EPJ Data Science} (2024). \\DOI: \href{https://doi.org/10.1140/epjds/s13688-024-00458-1}{10.1140/epjds/s13688-024-00458-1}\\\emph{Contribution: Conceived the project and led the design, analysis, writing, and editing.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, Ilya Amburg, Mirah Shi, and Sinan G. Aksoy, ``Filtering higher-order datasets'', \textit{Journal of Physics: Complexity} (2024). \\DOI: \href{https://doi.org/10.1088/2632-072X/ad253a}{10.1088/2632-072X/ad253a}\\\emph{Contribution: Conceived the project and led the design, analysis, writing, and editing.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, Maxime Lucas, Iacopo Iacopini, Giovanni Petri, Alice C. Schwarze, Alice Patania, and Leo Torres, ``XGI: A Python package for higher-order interaction networks'', \textit{Journal of Open Source Software} (2023). \\DOI: \href{https://doi.org/10.21105/joss.05162}{10.21105/joss.05162}\\\emph{Contribution: Created the XGI software package, led its development, and wrote the draft.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry} and jimi adams, ``On limitations of uniplex networks for modeling multiplex contagion'', \textit{PLoS ONE} (2023). \\DOI: \href{https://doi.org/10.1371/journal.pone.0279345}{10.1371/journal.pone.0279345}\\\emph{Contribution: Helped design the project and led the analysis, writing, and editing.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry} and Juan G. Restrepo, ``Opinion disparity in hypergraphs with community structure'', \textit{Physical Review E} (2023). \\DOI: \href{https://doi.org/10.1103/PhysRevE.108.034311}{10.1103/PhysRevE.108.034311}\\\emph{Contribution: Helped design the project and led the analysis, writing, and editing.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry} and Juan G. Restrepo, ``Hypergraph assortativity: a dynamical systems perspective'', \textit{Chaos} (2022). \\DOI: \href{https://doi.org/10.1063/5.0086905}{10.1063/5.0086905}\\\emph{Contribution: Helped design the project and led the analysis, writing, and editing.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, ``Effect of time-dependent infectiousness on epidemic dynamics'', \textit{Physical Review E} (2021). \\DOI: \href{https://doi.org/10.1103/PhysRevE.104.064302}{10.1103/PhysRevE.104.064302}\\\emph{Contribution: Led all aspects of the project.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry} and Juan G. Restrepo, ``The effect of heterogeneity on hypergraph contagion models'', \textit{Chaos} (2020). \\DOI: \href{https://doi.org/10.1063/5.0020034}{10.1063/5.0020034}\\\emph{Contribution: Led the analysis, writing, and editing.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry} and Marko Knezevic, ``Delineation of First-Order Elastic Property Closures for Hexagonal Metals Using Fast Fourier Transforms'', \textit{Materials} (2015). \\DOI: \href{https://doi.org/10.3390/ma8095303}{10.3390/ma8095303}\\\emph{Contribution: Led all analysis and generation of figures and contributed to editing the draft.}}
+
+  \cvlistitem{Marko Knezevic and \textbf{Nicholas W. Landry}, ``Procedures for reducing large datasets of crystal orientations using generalized spherical harmonics'', \textit{Mechanics of Materials} (2015). \\DOI: \href{https://doi.org/10.1016/j.mechmat.2015.04.014}{10.1016/j.mechmat.2015.04.014}\\\emph{Contribution: Led all analysis and generation of figures and contributed to editing the draft.}}
+
+\end{itemize}
+
+\subsection*{Book Chapters}
+\begin{itemize}
+  \cvlistitem{Emma Zajdela and \textbf{Nicholas W. Landry}, ``Higher-order interactions at scientific conferences influence team formation'', Preprint (2026).\\\emph{Contribution: Developed the higher-order analytical framework, led data analysis, and drafted the chapter.}}
+
+\end{itemize}
+
+\subsection*{Conference Proceedings}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Marko Knezevic, Daniel J. Savage, and \textbf{Nicholas W. Landry}, ``Towards Computationally Tractable Simulations of Metal Forming Processes With Evolving Microstructures'', \textit{Proceedings of the ASME} (2014). \\DOI: \href{https://doi.org/10.1115/MSEC2014-3984}{10.1115/MSEC2014-3984}\\\emph{Contribution: Led one of the analyses and edited the draft.}}
+
+\end{itemize}
+
+\subsection*{Other Publications}
+\begin{itemize}
+  \cvlistitem{\textbf{Nicholas W. Landry} and Laurent Hébert-Dufresne, ``Group Science: The Open Source Study of Higher-order Networks With XGI'', \textit{SIAM News} (2025). \\\href{https://www.siam.org/publications/siam-news/articles/group-science-the-open-source-study-of-higher-order-networks-with-xgi/}{link}\\\emph{Contribution: Led all design, analysis, and writing.}}
+
+\end{itemize}
+
+\subsection*{Preprints \& Working Papers}
+\begin{itemize}
+  \cvlistitem{Sagar Kumar*, Lawrence Swaminathan Xavier Prince, Julia Mendelsohn, Brooke Foucault Welles, and \textbf{Nicholas W. Landry}, ``Finding Common Ground: Graded Communal Knowledge in Bluesky Starter Packs'', Preprint (2026). \\\href{https://arxiv.org/abs/2609.19549}{arXiv:2609.19549}\\\emph{Contribution: Supervised all design, analysis, and writing of this project.}}
+
+  \cvlistitem{Katerina Tang*, Daniel Kaiser*, Will Thompson*, Jean-Gabriel Young, Laurent Hébert-Dufresne, and \textbf{Nicholas W. Landry}, ``Emergent contagion complexity: Disentangling mechanistic complexity from correlated heterogeneity'', Preprint (2026). \\\href{https://arxiv.org/abs/2607.25139}{arXiv:2607.25139}\\\emph{Contribution: Supervised all design, analysis, and writing of this project.}}
+
+  \cvlistitem{Timothy LaRock, Yanting Zhang, Jean-Gabriel Young, Nicole Eikmeier, Renaud Lambiotte, and \textbf{Nicholas W. Landry}, ``The nestedness of higher-order networks'', Preprint (2026). \\\href{https://arxiv.org/abs/2605.18420}{arXiv:2605.18420}\\\emph{Contribution: Led the conception, design, analysis, and writing of this project.}}
+
+  \cvlistitem{Abhay Gupta* and \textbf{Nicholas W. Landry}, ``The interplay of network structure and correlated infectious traits in epidemic models'', Preprint (2026). \\\href{https://arxiv.org/abs/2605.12773}{arXiv:2605.12773, R\&R at the Journal of Theoretical Biology}\\\emph{Contribution: Conceived the project and led the design, analysis, writing, and editing.}}
+
+  \cvlistitem{Daniel P. Kaiser*, Katerina B. Tang*, and \textbf{Nicholas W. Landry}, ``The spread of information on Bluesky is rarely driven by peer pressure dynamics'', Preprint (2026). In Preparation for submission to Nature Human Behaviour\\\emph{Contribution: Conceived of the project and supervised the data collection, analysis, and writing.}}
+
+  \cvlistitem{Andrew Grieve*, \textbf{Nicholas W. Landry}$\dagger$, and Katja R. Kasimatis$\dagger$, ``How Does Network Structure Shape the Resolution of Sexual Conflict?'', Preprint (2026). In Preparation for submission to PNAS\\\emph{Contribution: Conceived of and led the design and analysis of the computational component of the project.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, Yifei Luo*, and Philip S. Chodrow, ``Sampling from the hypergraph configuration model'', Preprint (2026). In Preparation for submission to the Journal of Complex Networks\\\emph{Contribution: Conceived of the project and led the conception, design, analysis, and writing.}}
+
+  \cvlistitem{Zachary P. Neal, Kathleen Carley, Noshir Contractor, Manlio De Domenico, James Hollway, Giuseppe (Joe) Labianca, \textbf{Nicholas W. Landry}, David Lazer, Miranda Lubbers, Jennifer Watling Neal, Francisca Ortiz, Tiago Peixoto, Bernice Pescosolido, Christina Prell, Andrea Sofia Teixeira, and The GRAND Consortium, ``Guidelines for Reporting About Network Data (GRAND)'', Preprint (2026). \\\href{https://grand-statement.org/}{R\&R at PNAS}\\\emph{Contribution: Working group member; helped design the guidelines and edit the draft.}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, Beckett R. Hyde*, Jake C. Perez, Sean E. Shaheen, and Juan G. Restrepo, ``A theoretical framework for reservoir computing on networks of organic electrochemical transistors'', Preprint (2024). \\\href{http://arxiv.org/abs/2408.09223}{arXiv:2408.09223}\\\emph{Contribution: Led the design, analysis, writing, and editing of this project.}}
+
+\end{itemize}
+
+\subsection*{Theses}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{\textbf{Nicholas W. Landry}, ``Contagion on Complex Systems: Structure and Dynamics'', \textit{The University of Colorado at Boulder} (2022). PhD thesis \\\href{https://www.proquest.com/docview/2672014395}{link}}
+
+  \cvlistitem{\textbf{Nicholas W. Landry}, ``Computationally Efficient Representation of Statistically Described Material Microstructure for Tractable Forming Simulations'', \textit{The University of New Hampshire} (2014). Honors thesis \\\href{https://scholars.unh.edu/honors/370/}{link}}
+
+\end{itemize}
+ 
+\section{Software}
+
+\begin{itemize}
+\cvlistitem{\href{https://xgi.readthedocs.io/}{Comple\textbf{X} \textbf{G}roup \textbf{I}nteractions} (XGI): Creator and Core Developer\hfill \textit{NumFOCUS affiliated}}
+
+\cvlistitem{\href{https://hypercontagion.readthedocs.io/}{HyperContagion}: Creator and Core Developer}
+
+\cvlistitem{\href{https://pnnl.github.io/HyperNetX}{HyperNetX}: Contributor}
+\end{itemize}
+
+\section{Mentoring and Supervision}
+
+\subsection{Postdoctoral Fellows}
+\begin{itemize}
+  \cvlistitem{Daniel Kaiser, University of Virginia, June 1, 2025--}
+
+\end{itemize}
+
+\subsection{Ph.D. Students}
+\begin{itemize}
+  \cvlistitem{Sagar Kumar, Northeastern University, December 1, 2025--August 5, 2026\\\textit{Primary Advisor: Brooke Foucault Welles\\First Placement: Postdoctoral Researcher at University of Düsseldorf}}
+
+  \cvlistitem{Katerina Tang, Cornell University, September 10, 2025--\\\textit{Primary Advisor: Vivek Srikrishnan}}
+
+  \cvlistitem{Abhay Gupta, University of Virginia, August 18, 2025--}
+
+  \cvlistitem{Alyssa Smith, Northeastern University, January 27, 2025--March 16, 2026\\\textit{Primary Advisor: Brooke Foucault Welles\\First Placement: Assistant Professor at the College of the Holy Cross}}
+
+\end{itemize}
+
+\subsection{Rotation Students}
+\begin{itemize}
+  \cvlistitem{Michael Leonard, University of Virginia, January 12, 2026--April 28, 2026}
+
+  \cvlistitem{Kuankuan Hu, University of Virginia, August 25, 2025--December 9, 2025}
+
+\end{itemize}
+
+\subsection{Committees}
+\begin{itemize}
+  \cvlistitem{Shu Wu, University of Virginia, September 2026--}
+
+  \cvlistitem{Jiahuan Liu, University of Virginia, September 2026--}
+
+  \cvlistitem{Kuankuan Hu, University of Virginia, August 2026--}
+
+  \cvlistitem{Michael Leonard, University of Virginia, August 2026--}
+
+  \cvlistitem{Andy Grieve, University of Virginia, May 2, 2025--\\\textit{EXPAND Co-mentor\\Primary Advisor: Katja Kasimatis}}
+
+  \cvlistitem{Charlotte Greene, University of Virginia, April 3, 2025--\\\textit{EXPAND Co-mentor\\Primary Advisor: Butch Brodie}}
+
+\end{itemize}
+
+\subsection{Master's Students}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Will Thompson, University of Vermont, 2023--\\\textit{Primary Advisor: Jean-Gabriel Young}}
+
+  \cvlistitem{Erik Weis, University of Vermont, 2022--2023}
+
+\end{itemize}
+
+\subsection{Undergraduate Students}
+\begin{itemize}
+  \cvlistitem{Daniel Gao, University of Virginia, August 25, 2026--}
+
+  \cvlistitem{Clairice Lou, University of Virginia, August 25, 2026--}
+
+  \cvlistitem{Daphne Dong, University of Virginia, June 15, 2026--}
+
+  \cvlistitem{Tyler Long, University of Virginia, December 1, 2025--}
+
+  \cvlistitem{Gelila Solomon, University of Virginia, October 27, 2025--April 28, 2026}
+
+  \cvlistitem{Rudra Dave, University of Virginia, October 3, 2025--}
+
+  \cvlistitem{Ahmed Ahmed, University of Virginia, June 4, 2025--July 29, 2025\\\textit{Co-mentored with Baltazar Espinoza}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Adeline Southard, University of Vermont, May 10, 2024--August 11, 2024\\\textit{Co-mentored with Jean-Gabriel Young}}
+
+  \cvlistitem{Yifei Luo, Middlebury College, 2024--2025\\\textit{Co-mentored with Phil Chodrow}}
+
+  \cvlistitem{Beckett Hyde, University of Colorado Boulder, 2022--2024\\\textit{Co-mentored with Juan G. Restrepo}}
+
+  \cvlistitem{Emerson McMullen, Harvey Mudd College, January 2022--May 2022\\\textit{Co-mentored with Juan G. Restrepo and Heather Zinn Brooks}}
+
+  \cvlistitem{Arjun Asija, Harvey Mudd College, January 2022--May 2022\\\textit{Co-mentored with Juan G. Restrepo and Heather Zinn Brooks}}
+
+\end{itemize}
+ 
+\section{Presented Work}
+
+\subsection{Invited Talks and Seminars}
+\begin{itemize}
+  \cvlistitem{``Cartographic characterization of complex contagions''\hfill\textit{March 4, 2027}\\University of Colorado Boulder Dynamical Systems Seminar\hfill\textit{Boulder, CO}}
+
+  \cvlistitem{``Cartographic characterization of complex contagions''\hfill\textit{February 17, 2027}\\Social Psychology Brown Bag Seminar at the University of Virginia\hfill\textit{Charlottesville, VA}}
+
+  \cvlistitem{``Cartographic characterization of complex contagions''\hfill\textit{November 3, 2026}\\ASA Section on Statistical Learning and Data Science 2026\hfill\textit{New York, NY}}
+
+  \cvlistitem{``Cartographic characterization of complex contagions''\hfill\textit{June 2, 2026}\\Contagion Spread and Networks: NetSci satellite conference\hfill\textit{Boston, MA}}
+
+  \cvlistitem{``Reconstructing networks and dynamics from contagion data''\hfill\textit{May 1, 2026}\\Department of Genome Sciences at the University of Virginia\hfill\textit{Charlottesville, VA}}
+
+  \cvlistitem{``A practical guide to higher-order networks''\hfill\textit{November 14, 2025}\\Datapalooza at UVA School of Data Science\hfill\textit{Charlottesville, VA}}
+
+  \cvlistitem{``Opinion disparity in hypergraphs with community structure: theory and practice''\hfill\textit{May 14, 2025}\\SIAM Dynamical Systems\hfill\textit{Denver, CO}}
+
+  \cvlistitem{``Realistically modeling diseases: From data to models and back again''\hfill\textit{March 3, 2025}\\Bryn Mawr College Bi-Co Mathematics Colloquium\hfill\textit{Bryn Mawr, PA}}
+
+  \cvlistitem{``Realistically modeling diseases: From data to models and back again''\hfill\textit{February 13, 2025}\\University of Virginia Statistics Colloquium\hfill\textit{Charlottesville, VA}}
+
+  \cvlistitem{``Realistically modeling diseases: From data to models and back again''\hfill\textit{November 7, 2024}\\Mathematics and Statistics Department Seminar at Grinnell College\hfill\textit{Grinnell, IA}}
+
+  \cvlistitem{``Opinion disparity in hypergraphs with community structure: theory and practice''\hfill\textit{October 21, 2024}\\DIMACS Workshop at Rutgers University\hfill\textit{New Brunswick, NJ}}
+
+  \cvlistitem{``Modeling contagion processes with noisy and uncertain networks''\hfill\textit{October 2, 2024}\\Graph and Network Data Seminar at the University of Virginia\hfill\textit{Charlottesville, VA}}
+
+  \cvlistitem{``Reconstructing networks from complex social processes''\hfill\textit{September 11, 2024}\\Quantitative Collaborative Seminar at the University of Virginia\hfill\textit{Charlottesville, VA}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{``CompleX Group Interactions (XGI)''\hfill\textit{June 18, 2024}\\Software Tools for Network Science Satellite at NetSci\hfill\textit{Quebec City, Quebec, Canada}}
+
+  \cvlistitem{``Realistically modeling diseases: From data to models and back again''\hfill\textit{May 2, 2024}\\WINQ Program on Complex and Quantum Systems\hfill\textit{Stockholm, Sweden}}
+
+  \cvlistitem{``Higher-order structure is more complex than current measures and models''\hfill\textit{April 18, 2024}\\Network Seminar Series of the CRI, LPI Paris\hfill\textit{Online}}
+
+  \cvlistitem{``Modeling contagion processes with higher-order networks''\hfill\textit{February 1, 2024}\\University of Virginia\hfill\textit{Charlottesville, VA}}
+
+  \cvlistitem{``Modeling contagion processes with higher-order networks''\hfill\textit{January 18, 2024}\\Worcester Polytechnic Institute\hfill\textit{Worcester, MA}}
+
+  \cvlistitem{``Modeling contagion processes with higher-order networks''\hfill\textit{January 9, 2024}\\University at Buffalo\hfill\textit{Buffalo, NY}}
+
+  \cvlistitem{``Limitations and opportunities from simple higher-order structural and contagion models''\hfill\textit{September 25, 2023}\\Vermont-KIAS Workshop: Group Interactions in Network Science\hfill\textit{Burlington, VT}}
+
+  \cvlistitem{``Higher-order interaction networks: structure, dynamics, and inference''\hfill\textit{May 16, 2023}\\Workshop on Modelling and Mining Complex Networks as Hypergraphs\hfill\textit{Toronto, Canada}}
+
+  \cvlistitem{``Higher-order models for social and epidemiological contagion''\hfill\textit{January 4, 2023}\\Network Science Institute at Northeastern\hfill\textit{Boston, MA}}
+
+  \cvlistitem{``Community structure in hypergraphs and the emergence of polarization''\hfill\textit{October 1, 2022}\\AMS Fall Eastern Sectional Meeting\hfill\textit{Amherst, MA}}
+
+  \cvlistitem{``Hypergraph dynamics: assortativity and the expansion eigenvalue''\hfill\textit{April 9, 2022}\\Joint Mathematics Meetings\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph assortativity: A dynamical systems perspective''\hfill\textit{March 18, 2022}\\APS March Meeting\hfill\textit{Online}}
+
+  \cvlistitem{``Contagion on Complex Systems: Structure and Dynamics''\hfill\textit{January 26, 2022}\\Harvard Center for Communicable Disease Dynamics\hfill\textit{Online}}
+
+  \cvlistitem{``Contagion on Complex Systems: Structure and Dynamics''\hfill\textit{January 18, 2022}\\University of Vermont\hfill\textit{Online}}
+
+  \cvlistitem{``Contagion on Complex Systems: Structure and Dynamics''\hfill\textit{January 14, 2022}\\Dartmouth College\hfill\textit{Online}}
+
+  \cvlistitem{``Contagion on Complex Systems: Structure and Dynamics''\hfill\textit{January 13, 2022}\\CU Boulder Applied Mathematics Dynamics Seminar\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph dynamics: a dynamical systems perspective''\hfill\textit{December 6, 2021}\\Winter Canadian Mathematical Society (CMS) Meeting\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of contact structure on hypergraph contagion models''\hfill\textit{May 23, 2021}\\SIAM Dynamical Systems Conference\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of heterogeneity on hypergraph contagion models''\hfill\textit{October 5, 2020}\\Fundamentos y Enseñanza de la Física y los Sistemas Dinámicos, Universidad de Antioquia\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of heterogeneity on hypergraph contagion models''\hfill\textit{September 17, 2020}\\CU Boulder Applied Mathematics Dynamics Seminar\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph Contagion''\hfill\textit{February 12, 2020}\\Colorado Chapter of Society of Young Network Scientists\hfill\textit{Boulder, CO}}
+
+\end{itemize}
+
+\subsection{Contributed Presentations}
+\begin{itemize}
+  \cvlistitem{``Efficient sampling from the hypergraph configuration model''\hfill\textit{June 5, 2025}\\NetSci\hfill\textit{Maastricht, the Netherlands}}
+
+  \cvlistitem{``Governance as a complex, networked, democratic, satisfiability problem''\hfill\textit{March 17, 2025}\\APS Global Physics Summit\hfill\textit{Anaheim, CA}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{``Nonparametric approach to network reconstruction from time-series data''\hfill\textit{June 20, 2024}\\NetSci\hfill\textit{Quebec City, Quebec, Canada}}
+
+  \cvlistitem{``Learnability of complex structure from contagion of various complexities''\hfill\textit{March 6, 2024}\\APS March Meeting\hfill\textit{Minneapolis, MN}}
+
+  \cvlistitem{``XGI: A Python package for higher-order interaction networks''\hfill\textit{July 12, 2023}\\NetSci\hfill\textit{Vienna, Austria}}
+
+  \cvlistitem{``Hypergraph community structure and the emergence of polarization''\hfill\textit{October 21, 2022}\\Conference on Complex Systems\hfill\textit{Palma, Spain}}
+
+  \cvlistitem{``Hypergraph community structure and the emergence of polarization''\hfill\textit{September 13, 2022}\\SIAM Network Science Workshop\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph community structure and the emergence of polarization''\hfill\textit{July 25, 2022}\\NetSci\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph community structure and the emergence of polarization''\hfill\textit{March 31, 2022}\\Northeast Regional Conference on Complex Systems (Best Oral Presentation)\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph dynamics: assortativity and the expansion eigenvalue''\hfill\textit{November 30, 2021}\\International Conference on Complex Networks and their Applications\hfill\textit{Online}}
+
+  \cvlistitem{``On limitations of uniplex networks for modeling multiplex diffusion''\hfill\textit{July 6, 2021}\\Networks\hfill\textit{Online}}
+
+  \cvlistitem{``Hypergraph community structure and the emergence of polarization''\hfill\textit{June 30, 2021}\\TopoNets: Networks satellite conference\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of time-dependent infectiousness on epidemic dynamics''\hfill\textit{March 13, 2021}\\Front Range Applied Mathematics Student Conference\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of heterogeneity on hypergraph contagion models''\hfill\textit{September 18, 2020}\\TopoNets: NetSci satellite conference\hfill\textit{Online}}
+
+\end{itemize}
+
+\subsection{Tutorials and Short Courses}
+\begin{itemize}
+  \cvlistitem{``Minitutorial: A Practical Guide to Modeling with Higher-order Networks''\hfill\textit{May 11, 2025}\\SIAM Conference on Applications of Dynamical Systems\hfill\textit{Denver, CO}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{``GSNP Short Course on Higher Order Network Science''\hfill\textit{March 3, 2024}\\APS March Meeting\hfill\textit{Minneapolis, MN}}
+
+\end{itemize}
+
+\subsection{Software Demonstrations}
+\begin{itemize}
+  \cvlistitem{XGI demonstration\hfill\textit{May 2025}\\Conference on Applications of Dynamical Systems\hfill\textit{Denver, CO}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{XGI demonstration\hfill\textit{May 2023}\\Workshop on Modelling and Mining Complex Networks as Hypergraphs\hfill\textit{Toronto, Canada}}
+
+  \cvlistitem{XGI demonstration\hfill\textit{October 2022}\\TopoNets Satellite Conference of the Conference on Complex Systems\hfill\textit{Palma, Spain}}
+
+  \cvlistitem{XGI and HyperContagion demonstration\hfill\textit{August 2022}\\Contagion on Complex Social Systems Workshop\hfill\textit{Boulder, CO}}
+
+  \cvlistitem{XGI demonstration\hfill\textit{July 2022}\\Higher-Order Models in Network Science Satellite Conference of NetSci\hfill\textit{Online}}
+
+\end{itemize}
+
+\subsection{Poster Presentations}
+\begin{itemize}
+  \cvlistitem{``Reconstructing networks from simple and complex contagions''\hfill\textit{January 2025}\\Dynamics Days\hfill\textit{Denver, CO}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{``Community structure in hypergraphs and the emergence of polarization''\hfill\textit{January 2022}\\Dynamics Days\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of time-dependent infectiousness on epidemic dynamics''\hfill\textit{March 2021}\\Northeastern Regional Conference on Complex Systems\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of heterogeneity on hypergraph contagion models''\hfill\textit{August 2020}\\Dynamics Days Digital\hfill\textit{Online}}
+
+  \cvlistitem{``The effect of simplex and network degree distribution on simplicial contagion models''\hfill\textit{January 2020}\\Dynamics Days\hfill\textit{Hartford, CT}}
+
+\end{itemize}
+ 
+\section{Teaching}
+
+\subsection{Courses Taught}
+\begin{itemize}
+  \cvlistitem{Instructor, University of Virginia, Charlottesville, VA, September 2025--\\\textit{BIOL 4200: Networks in Biology (Fall 2026)\\BIOL 8082/8084: Advanced Ecology \& Evolution 2 (Spring 2026)\\BIOL 4559: Networks in Biology: From Pandemics to Ecosystems (Fall 2025)}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Instructor, University of Colorado Boulder, Boulder, CO, June 2020--August 2020\\\textit{APPM 1350: Calculus 1 for Engineers (Summer 2020)}}
+
+  \cvlistitem{Teaching Assistant, University of Colorado Boulder, Boulder, CO, August 2017--May 2021\\\textit{APPM 3310: Matrix Methods (Spring 2020)\\APPM 2360: Differential Equations and Linear Algebra (Spring 2019, Fall 2020, Spring 2021)\\APPM 2350: Calculus 3 for Engineers (Fall 2018)\\APPM 1360: Calculus 2 for Engineers (Spring 2018, Summer 2019, Fall 2019)\\APPM 1350: Calculus 1 for Engineers (Fall 2017)}}
+
+\end{itemize}
+
+\subsection{Guest Lectures}
+\begin{itemize}
+  \cvlistitem{BIOL 8240: Professional Skills for the Life Sciences I, University of Virginia\\\textit{``Managing and Safeguarding Data'' (October 6, 2025)\\``Managing and Safeguarding Data'' (October 7, 2024)}}
+
+  \cvlistitem{HBIO 4810: Capstone Seminar in Human Biology I, University of Virginia\\\textit{``Why networks and mathematical modeling are important'' (October 16, 2024)}}
+
+  \cvlistitem{BIOL 4012: Evolution and Ecology of Infectious Diseases, University of Virginia\\\textit{``Heterogeneity in disease transmission'' (October 10, 2024)}}
+
+\end{itemize}
+
+\subsection{Teaching Professional Development}
+\begin{itemize}
+  \cvlistitem{Writing across the Curriculum, University of Virginia, Charlottesville, VA\\\textit{Faculty Seminar on the Teaching of Writing (May 26, 2026--May 29, 2026)}}
+
+  \cvlistitem{Center for Teaching Excellence, University of Virginia, Charlottesville, VA\\\textit{Teaching Triangles (February 2, 2026--April 8, 2026)\\Ignite Fellowship (September 12, 2025--November 21, 2025)\\Course Design Institute (May 19, 2025--May 23, 2025)}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Graduate Teacher Program, University of Colorado Boulder, Boulder, CO\\\textit{Certificate in College Teaching}}
+
+\end{itemize}
+ 
+\section{Awards}
+
+\begin{itemize}
+\cvlistitem{Zachary Karate Club Award \hfill\textit{2024}}
+\cvlistitem{Chief Student Marshal for UNH Commencement 2014 based on GPA and contributions to the college \hfill\textit{2014}}
+\cvlistitem{Mechanical Engineering Faculty Choice Award for Poster at UNH Undergraduate Research Conference\hfill\textit{2014}}
+\cvlistitem{Nominee for the Goldwater Scholarship; 1 of 4 students representing UNH\hfill\textit{2012}}
+\cvlistitem{Eagle Scout\hfill\textit{2008}}
+\end{itemize}
+
+\section{Service and Leadership}
+
+\subsection{Conferences and Workshops Organized}
+\begin{itemize}
+  \cvlistitem{A Higher Order Hackathon, Co-chair\\\textit{Boston, MA, May 31, 2026 (co-located with NetSci)}}
+
+  \cvlistitem{Software and Data for Supporting Network Science satellite workshop, Co-chair\\\textit{Maastricht, Netherlands, June 2, 2025 (co-located with NetSci)}}
+
+  \cvlistitem{TopoNets satellite workshop, Co-organizer\\\textit{Maastricht, Netherlands, June 2, 2025 (co-located with NetSci)\\Quebec City, Canada, June 17, 2024 (co-located with NetSci)\\Vienna, Austria, July 10, 2023 (co-located with NetSci)\\Palma, Spain, October 20, 2022 (co-located with CCS)}}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Contagion on Complex Social Systems Workshop (CCSS), Co-chair\\\textit{Burlington, VT, August 14, 2023--August 16, 2023\\Boulder, CO, August 10, 2022--August 12, 2022}}
+
+  \cvlistitem{Models and Methods for Sparse (Hyper) Network Science, Co-organizer\\\textit{Boston, MA, January 6, 2023 (co-located with JMM)}}
+
+  \cvlistitem{Talkboctopus seminar series, Co-organizer, Burlington, VT, September 2022--January 2023}
+
+  \cvlistitem{Applied Math Department Dynamical Systems seminar, Joint coordinator, Boulder, CO, Spring 2021, Spring 2022}
+
+\end{itemize}
+
+\subsection{Program Committees}
+\begin{itemize}
+  \cvlistitem{The International Conference on Computational Social Science (IC2S2), 2026--}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{The International School and Conference on Network Science (NetSci), 2024--}
+
+  \cvlistitem{Workshop on Modelling and Mining Networks (WAW), 2024--2026}
+
+\end{itemize}
+
+\subsection{Leadership}
+\begin{itemize}
+  \cvlistitem{Organizer of the Biology Writing Group, University of Virginia, 2025--}
+
+\end{itemize}
+\noindent\hrulefill \ \preuva \ \hrulefill\par
+\begin{itemize}
+  \cvlistitem{Graduate Peer Mentor, University of Colorado Boulder, 2020--2021}
+
+  \cvlistitem{Lead Teaching Assistant, University of Colorado Boulder, 2018--2019}
+
+  \cvlistitem{Graduate Student Representative, University of Colorado Boulder, 2018--2019}
+
+  \cvlistitem{Tutor, I Have a Dream Foundation of Boulder County, 2018--2018}
+
+  \cvlistitem{Vice President of UNH Chapter of Pi Mu Epsilon, University of New Hampshire, 2012--2013}
+
+\end{itemize}
+
+\subsection{Committees}
+\begin{itemize}
+  \cvlistitem{Biology Undergraduate Committee, University of Virginia, August 26, 2025--}
+
+\end{itemize}
+
+\subsection{Distinguished Majors Program Second Reader}
+\begin{itemize}
+  \cvlistitem{Marina Wang, 2026}
+
+  \cvlistitem{Reece Anderson, 2025}
+
+  \cvlistitem{Griffin Jiron, 2025}
+
+\end{itemize}
+
+\subsection{Peer Review by Year}
+\begin{itemize}
+  \cvlistitem{2026 (12 reviews): Journals (11): Physical Review Letters (3), Nature Communication Physics (3), Nature Physics (2), SIAM Life Sciences, Science Advances, Connections; Books (1): Oxford University Press}
+
+  \cvlistitem{2025 (13 reviews): Journals (13): Nature Communication Physics (5), Science Advances (3), PLoS Complex Systems (2), PLoS ONE (2), Chaos}
+
+  \cvlistitem{2024 (7 reviews): Journals (7): Mathematical Biosciences (2), Chaos, Physical Review Letters, Nature Communication Physics, Journal of Epidemiology and Global Health, BMC Bioinformatics}
+
+\end{itemize}
+ 
+\section{Other professional activities}
+\subsection{Workshops attended}
+
+\begin{itemize}
+\cvlistitem{\textit{Workshop on Spreading on Social Networks at DIMACS at Rutgers}\hfill \textit{October 2024}\\
+Participant\hfill New Brunswick, NJ}
+
+\cvlistitem{\textit{WINQ Program on Complex and Quantum Systems}\hfill\textit{April 2024}\\Participant \hfill Stockholm, Sweden}
+
+\cvlistitem{\textit{Complex Networks Winter Workshop}\hfill\textit{December 2023}\\Participant \hfill Quebec City, Quebec, Canada}
+
+\cvlistitem{\textit{MRC: Complex Social Systems}\hfill\textit{June 2023}\\Participant \hfill Buffalo, NY}
+
+\cvlistitem{\textit{Modeling Pandemic Intervention Acceptance for Disease Mitigation}\hfill\textit{April 2023}\\Participant \hfill Online}
+
+\cvlistitem{\textit{JSMF-SFI Postdocs in Complexity Conference X}\hfill\textit{March 2023}\\Participant \hfill Santa Fe, NM}
+
+\cvlistitem{\textit{MRC: Models and Methods for Sparse (Hyper) Network Science}\hfill\textit{June 2022}\\Participant \hfill Buffalo, NY}
+
+\cvlistitem{\textit{Complex Networks Winter Workshop (CNWW)}\hfill\textit{January 2021}\\Participant \hfill Online}
+
+\cvlistitem{\textit{Statistics and Modeling with Novel Data Streams at the SISMID summer school}\hfill\textit{June 2020}\\Participant\hfill Online}
+
+\cvlistitem{\textit{Understanding and Exploring Network Epidemiology in the Time of Coronavirus}\hfill\textit{April 2020}\\Participant\hfill Online}
+\end{itemize}
+
+
+\subsection{Media}
+
+\begin{itemize}
+\cvlistitem{\href{https://www.youtube.com/watch?v=2NLksRqe2Kw}{\textit{Reconstructing networks from simple and complex contagions}}\\October 28th, 2024\\Quantum Photonics Club podcast}
+
+\cvlistitem{\href{https://as.virginia.edu/are-ideas-contagious}{\textit{Are Ideas Contagious?}}\\October 9th, 2024\\University of Virginia College of Arts \& Sciences Press Release}
+
+\cvlistitem{\href{https://publishing.aip.org/publications/latest-content/interactions-within-larger-social-groups-can-cause-tipping-points-in-contagion-flow/}{\textit{Interactions Within Larger Social Groups Can Cause Tipping Points in Contagion Flow}}\\October 20th, 2020\\AIP Press Release}
+
+\cvlistitem{\href{https://www.colorado.edu/amath/probably-novel}{\textit{Contagion on Complex Networks}}\\February 3rd, 2020\\Radio, Season 3 Episode 13, Probably Novel at University of Colorado Boulder}
+\end{itemize}
+
+\end{document}
