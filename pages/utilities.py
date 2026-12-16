@@ -13,7 +13,6 @@ PUB_FILE_CATEGORIES: dict[str, str] = {
     "conference_proceedings.yaml": "conference_proceedings",
     "other.yaml": "other",
     "theses.yaml": "theses",
-    "these.yaml": "theses",
 }
 
 

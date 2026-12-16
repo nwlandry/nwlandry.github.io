@@ -11,5 +11,5 @@ section-divs: false
 #| output: asis
 from utilities import *
 
-load_software_data("../software.yaml")
+load_software_data("../academic-data/software.yaml")
 ```
