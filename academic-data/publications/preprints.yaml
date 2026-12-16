@@ -26,7 +26,7 @@ grieve_sampling_2027:
   date: 2027
   contribution: Conceived of and led the design and analysis of the computational component of the project.
 
-landry_sampling_2027:
+landry_sampling_2026:
   title: "Sampling from the hypergraph configuration model"
   authors:
   - name: Nicholas W. Landry
@@ -34,8 +34,10 @@ landry_sampling_2027:
   - name: Yifei Luo
     roles: trainee
   - name: Philip S. Chodrow
-  id: In Preparation for submission to the Journal of Complex Networks
-  date: 2026-12-31
+  date: 2026-12-14
+  id: "arXiv:2612.22473"
+  preprint: https://arxiv.org/abs/2612.22473
+  code: https://github.com/nwlandry/hypersample
   contribution: Conceived of the project and led the conception, design, analysis, and writing.
 
 kumar_finding_2026:

@@ -7,50 +7,87 @@ keep-md: true
 ---
 
 ```{python}
+from pathlib import Path
+import html
 from utilities import *
-pub_strs = load_publication_data("../publications.yaml")
+
+publications_dir = Path("../academic-data/publications")
+pub_strs = load_publication_data(publications_dir)
 ```
 
 *My list of publications is also on [Google Scholar](https://scholar.google.com/citations?user=7xLeZqMAAAAJ).*
 
 ## Published
-
 ```{python}
-#| label: "published"
-#| id: "published"
+#| label: "articles"
+#| id: "articles"
 #| output: asis
-for year in sorted(pub_strs["pubs"], reverse=True):
-    display(HTML(
-        "<ul class='list-group list-group-flush'>" + '\n'.join(pub_strs["pubs"][year]) + "</ul>"
-    ))
+articles = pub_strs.get("articles", [])
+if not articles:
+    display(HTML("<p>No journal articles listed.</p>"))
+else:
+    render_entries(articles)
 ```
 
-
-## Preprints
-
+## Conference proceedings
 ```{python}
+#| label: "proceedings"
+#| id: "proceedings"
+#| output: asis
+proceedings = pub_strs.get("conference_proceedings", [])
 
-if len(pub_strs["preprints"]) == 0:
-    display(HTML(
-        "Currently no unpublished work."
-    ))
+if not proceedings:
+    display(HTML("<p>No conference proceedings listed.</p>"))
+else:
+    render_entries(proceedings)
+```
+
+## Book chapters
+```{python}
+#| label: "chapters"
+#| id: "chapters"
+#| output: asis
+chapters = pub_strs.get("chapters", [])
+
+if not chapters:
+    display(HTML("<p>No book chapters listed.</p>"))
+else:
+    render_entries(chapters)
+```
+
+## Other writings
+```{python}
+#| label: "other"
+#| id: "chapters-proceedings"
+#| output: asis
+other = pub_strs.get("other", [])
+
+if not other:
+    display(HTML("<p>No other writings listed.</p>"))
+else:
+    render_entries(other)
+```
+
+## Preprints and working papers
+```{python}
 #| label: "preprint"
 #| id: "preprint"
 #| output: asis
-for year in sorted(pub_strs["preprints"], reverse=True):
-    display(HTML(
-        "<ul class='list-group list-group-flush'>" + '\n'.join(pub_strs["preprints"][year]) + "</ul>"
-    ))
+preprints = pub_strs.get("preprints", [])
+if not preprints:
+    display(HTML("<p>Currently no unpublished work.</p>"))
+else:
+    render_entries(preprints)
 ```
 
 ## Theses
-
 ```{python}
 #| label: "theses"
 #| id: "theses"
 #| output: asis
-for year in sorted(pub_strs["theses"], reverse=True):
-    display(HTML(
-        "<ul class='list-group list-group-flush'>" + '\n'.join(pub_strs["theses"][year]) + "</ul>"
-    ))
+theses = pub_strs.get("theses", [])
+if not theses:
+    display(HTML("<p>No theses listed.</p>"))
+else:
+    render_entries(theses)
 ```
