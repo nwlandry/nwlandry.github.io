@@ -1,31 +1,3 @@
-kaiser_spread_2027:
-  title: "The spread of information on Bluesky is rarely driven by peer pressure dynamics"
-  authors:
-  - name: Daniel P. Kaiser
-    roles: trainee
-  - name: Katerina B. Tang
-    roles: trainee
-  - name: Nicholas W. Landry
-    roles: senior
-  id: In Preparation for submission to Nature Human Behaviour
-  date: 2027
-  contribution: Conceived of the project and supervised the data collection, analysis, and writing.
-
-grieve_sampling_2027:
-  title: "How Does Network Structure Shape the Resolution of Sexual Conflict?"
-  authors:
-  - name: Andrew Grieve
-    roles: trainee
-  - name: Nicholas W. Landry
-    roles: senior
-    notes: equal
-  - name: Katja R. Kasimatis
-    roles: senior
-    notes: equal
-  id: In Preparation for submission to PNAS
-  date: 2027
-  contribution: Conceived of and led the design and analysis of the computational component of the project.
-
 landry_sampling_2026:
   title: "Sampling from the hypergraph configuration model"
   authors:
