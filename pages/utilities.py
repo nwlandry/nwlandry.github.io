@@ -125,11 +125,9 @@ def _format_entry_html(entry: dict[str, Any], category: str) -> str:
             pub_str += f" <em>{status_id}</em>"
     elif category == "theses":
         if thesis_type:
-            pub_str += f", <em>{thesis_type} Thesis</em>"
+            pub_str += f" <em>{thesis_type} Thesis</em>"
         else:
-            pub_str += ", <em>Thesis</em>"
-        if venue:
-            pub_str += f", {venue}"
+            pub_str += " <em>Thesis</em>"
     else:
         if venue:
             pub_str += f" <em>{venue}</em>"
