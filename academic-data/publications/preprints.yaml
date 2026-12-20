@@ -12,22 +12,6 @@ landry_sampling_2026:
   code: https://github.com/nwlandry/hypersample
   contribution: Conceived of the project and led the conception, design, analysis, and writing.
 
-kumar_finding_2026:
-  title: "Finding Common Ground: Graded Communal Knowledge in Bluesky Starter Packs"
-  authors:
-    - name: Sagar Kumar
-      roles: trainee
-    - name: Lawrence Swaminathan Xavier Prince
-    - name: Julia Mendelsohn
-    - name: Brooke Foucault Welles
-    - name: Nicholas W. Landry
-      roles: senior
-  date: 2026-09-17
-  id: 'arXiv:2609.19549, Accepted at the International AAAI Conference on Web and Social Media'
-  preprint: https://arxiv.org/abs/2609.19549
-  code: https://github.com/sagarkumar16/bsky_common_ground
-  contribution: Supervised all design, analysis, and writing of this project.
-
 neal_grand_2026:
   authors:
   - name: Zachary P. Neal
@@ -47,7 +31,7 @@ neal_grand_2026:
   - name: Andrea Sofia Teixeira
   - name: The GRAND Consortium
   title: Guidelines for Reporting About Network Data (GRAND)
-  id: R&R at PNAS
+  # id: R&R at PNAS
   preprint: https://grand-statement.org/
   date: 2026
   contribution: Working group member; helped design the guidelines and edit the draft.
