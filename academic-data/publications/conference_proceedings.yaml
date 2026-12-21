@@ -9,7 +9,7 @@ kumar_finding_2026:
     - name: Nicholas W. Landry
       roles: senior
   date: 2026-09-17
-  id: 'arXiv:2609.19549, Accepted at the International AAAI Conference on Web and Social Media'
+  venue: 'Accepted at the 2027 International AAAI Conference on Web and Social Media'
   preprint: https://arxiv.org/abs/2609.19549
   code: https://github.com/sagarkumar16/bsky_common_ground
   contribution: Supervised all design, analysis, and writing of this project.
